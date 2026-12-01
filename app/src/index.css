@@ -1,20 +1,15 @@
 @import "tailwindcss";
-/* The single token source for the house frontend. Everything the libraries read
-   (--background, --primary, --muted, --info ...) is mapped inside this file. */
+/* Shared UI design tokens and Tailwind theme mappings. */
 @import "./tokens.css";
 
-/* Geist (text) and Geist Mono (ids, model names, times, counts): the owner's fonts.
-   Self-hosted woff2 (with ttf fallback) and SIL Open Font Licence texts live in public/fonts/ and root /fonts/. */
+/* Self-hosted Geist and Geist Mono webfonts; SIL Open Font License texts live in public/fonts/ and root /fonts/. */
 @font-face { font-family: "Geist"; font-weight: 400; font-style: normal; font-display: swap; src: url("/fonts/Geist-Regular.woff2") format("woff2"), url("/fonts/Geist-Regular.ttf") format("truetype"); }
 @font-face { font-family: "Geist"; font-weight: 500; font-style: normal; font-display: swap; src: url("/fonts/Geist-Medium.woff2") format("woff2"), url("/fonts/Geist-Medium.ttf") format("truetype"); }
 @font-face { font-family: "Geist"; font-weight: 600; font-style: normal; font-display: swap; src: url("/fonts/Geist-SemiBold.woff2") format("woff2"), url("/fonts/Geist-SemiBold.ttf") format("truetype"); }
 @font-face { font-family: "Geist Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url("/fonts/GeistMono-Regular.woff2") format("woff2"), url("/fonts/GeistMono-Regular.ttf") format("truetype"); }
 @font-face { font-family: "Geist Mono"; font-weight: 700; font-style: normal; font-display: swap; src: url("/fonts/GeistMono-Bold.woff2") format("woff2"), url("/fonts/GeistMono-Bold.ttf") format("truetype"); }
 
-/* Tremor Raw animation block (documented install step: paste its @theme into globals.css).
-   Only the hover-card/tooltip entries that Tracker uses are kept. */
 @theme {
-  /* Every Tailwind transition that sets no time of its own runs on the house timing (motion.md section 4), so the whole page eases alike. */
   --default-transition-duration: var(--dur-press);
   --default-transition-timing-function: var(--ease-house);
 

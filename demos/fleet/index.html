@@ -3,6 +3,24 @@
 // Zero external calls; provides stateful /api/swarms, /api/swarm, /api/plan, /api/worktrees, /api/nudge, /api/frame.
 (function () {
   window.__FLEET_LIVE_WEB__ = true;
+  if (window.self !== window.top) {
+    Element.prototype.scrollIntoView = function (arg) {
+      var block = typeof arg === "object" && arg && arg.block ? arg.block : "start";
+      for (var p = this.parentElement; p; p = p.parentElement) {
+        var st = getComputedStyle(p);
+        if ((/(auto|scroll)/.test(st.overflowY) || p === document.documentElement) && p.scrollHeight > p.clientHeight) {
+          var er = this.getBoundingClientRect();
+          var pr = p === document.documentElement ? { top: 0, bottom: window.innerHeight, height: window.innerHeight } : p.getBoundingClientRect();
+          if (block === "end") p.scrollTop += er.bottom - pr.bottom;
+          else if (block === "center") p.scrollTop += (er.top + er.height / 2) - (pr.top + pr.height / 2);
+          else if (block === "nearest") {
+            if (er.top < pr.top) p.scrollTop += er.top - pr.top;
+            else if (er.bottom > pr.bottom) p.scrollTop += er.bottom - pr.bottom;
+          } else p.scrollTop += er.top - pr.top;
+        }
+      }
+    };
+  }
 
   var COORD_ID = "demo-coord-0001";
   var BUILDER_ID = "demo-builder-0002";
@@ -31,7 +49,7 @@
           workstreams: [
             { id: "ws-backend", title: "Sidecar Node backend + frame security", owner: "builder", status: "done" },
             { id: "ws-ui", title: "Sidebar-first Aux Pane UI (380px + 1440px)", owner: "ui-dev", status: "running" },
-            { id: "ws-verify", title: "Cold Playwright & sloplint verification", owner: "verifier", status: "pending" },
+            { id: "ws-verify", title: "Cold Playwright & UI verification", owner: "verifier", status: "pending" },
           ],
           milestones: [
             { title: "Plugin Manifest & Skill", status: "done" },
@@ -240,7 +258,7 @@
               workstreams: [
                 { id: "ws-backend", title: "Sidecar Node backend + frame security", owner: "builder", status: "done" },
                 { id: "ws-ui", title: "Sidebar-first Aux Pane UI (380px + 1440px)", owner: "ui-dev", status: "running" },
-                { id: "ws-verify", title: "Cold Playwright & sloplint verification", owner: "verifier", status: "pending" },
+                { id: "ws-verify", title: "Cold Playwright & UI verification", owner: "verifier", status: "pending" },
               ],
               milestones: [
                 { title: "Plugin Manifest & Skill", status: "done" },

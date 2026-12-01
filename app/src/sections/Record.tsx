@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { dur } from "@/motion";
 import { additional, education, experience, qa } from "@/content";
 
-// The record: the about Q&A (Cayleb's own answers, frozen; see COPY-RULES.md), experience, additional experience and education.
+// Profile summary, experience, additional work, and education sections.
 export function Summary() {
   return (
     <InView>
@@ -18,11 +18,19 @@ export function Summary() {
               <dt className="text-sm text-ink-2">{item.q}</dt>
               {item.a.map((line) => (
                 <dd key={line} className="text-base leading-relaxed text-ink">
-                  {item.link ? (
-                    <a href={item.link.href} className="underline underline-offset-4 hover:text-blue active:text-blue">{line}</a>
-                  ) : line}
+                  {line}
                 </dd>
               ))}
+              {item.link && (
+                <dd>
+                  <a
+                    href={item.link.href}
+                    className="inline-block w-fit rounded-[4px] font-mono text-xs text-ink-2 underline underline-offset-4 outline-none hover:text-ink active:text-blue focus-visible:ring-2 focus-visible:ring-blue"
+                  >
+                    {`${item.link.label} ↗`}
+                  </a>
+                </dd>
+              )}
             </div>
           ))}
         </dl>

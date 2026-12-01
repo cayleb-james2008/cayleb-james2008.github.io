@@ -1,4 +1,4 @@
-# ROLE-COVERAGE — one row per library (SKILL.md step 2). Parts are the ones the screens import and render.
+# ROLE-COVERAGE — one row per library. Parts are the ones the screens import and render.
 
 | Library | Need of this product | Part used and its file | If "no need here": why |
 |---|---|---|---|

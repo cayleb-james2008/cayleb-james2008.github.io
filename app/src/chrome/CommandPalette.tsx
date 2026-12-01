@@ -22,10 +22,10 @@ type Props = {
 };
 
 const PROJECT_PAGES = [
-  { label: "Ergon", href: "/projects/ergon.html", meta: "project" },
-  { label: "OpenRO", href: "/projects/openro.html", meta: "project" },
-  { label: "Fleet", href: "/projects/fleet.html", meta: "project" },
+  { label: "Open-Ro", href: "/projects/openro.html", meta: "project" },
   { label: "OpenBell", href: "/projects/openbell.html", meta: "project" },
+  { label: "Fleet", href: "/projects/fleet.html", meta: "project" },
+  { label: "Ergon", href: "/projects/ergon.html", meta: "project" },
   { label: "All projects", href: "/projects/", meta: "index" },
 ];
 

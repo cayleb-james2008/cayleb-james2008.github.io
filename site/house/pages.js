@@ -30,15 +30,15 @@
   var inProjects = /\/projects\//.test(location.pathname || "");
   var rootPrefix = inProjects ? "../" : "./";
   var ITEMS = [
-    { group: "Apps", title: "Ergon (typed preview in your browser)", meta: "/demos/ergon/", href: rootPrefix + "demos/ergon/" },
-    { group: "Apps", title: "OpenRO", meta: "/demos/open-ro/", href: rootPrefix + "demos/open-ro/" },
+    { group: "Apps", title: "Open-Ro", meta: "/demos/open-ro/", href: rootPrefix + "demos/open-ro/" },
     { group: "Apps", title: "Fleet", meta: "/demos/fleet/", href: rootPrefix + "demos/fleet/" },
+    { group: "Apps", title: "Ergon (typed preview in your browser)", meta: "/demos/ergon/", href: rootPrefix + "demos/ergon/" },
     { group: "Pages", title: "Home", meta: "/", href: rootPrefix + "index.html" },
     { group: "Pages", title: "All projects", meta: "/projects/", href: rootPrefix + "projects/" },
-    { group: "Pages", title: "Ergon", meta: "project", href: rootPrefix + "projects/ergon.html" },
-    { group: "Pages", title: "OpenRO", meta: "project", href: rootPrefix + "projects/openro.html" },
-    { group: "Pages", title: "Fleet", meta: "project", href: rootPrefix + "projects/fleet.html" },
+    { group: "Pages", title: "Open-Ro", meta: "project", href: rootPrefix + "projects/openro.html" },
     { group: "Pages", title: "OpenBell", meta: "project", href: rootPrefix + "projects/openbell.html" },
+    { group: "Pages", title: "Fleet", meta: "project", href: rootPrefix + "projects/fleet.html" },
+    { group: "Pages", title: "Ergon", meta: "project", href: rootPrefix + "projects/ergon.html" },
   ];
 
   var backdrop = null, input = null, list = null, activeIdx = 0, filtered = ITEMS.slice(), prevFocus = null;

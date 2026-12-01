@@ -12,7 +12,7 @@ import { Footer } from "@/sections/Footer";
 import { liveDemos } from "@/content";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 
-// The apex page. Regions in reading order (DESIGN-PLAN.md): B1 name row, C index, D..J the record.
+// Main page layout: masthead, section index, record, projects, demos, skills, and footer.
 function Shell() {
   const { theme } = useTheme();
   // On a phone the notices sit at the top: at the bottom they cover the Contact sheet's Close button for the few seconds a notice stays.

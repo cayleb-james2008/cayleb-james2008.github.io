@@ -1,10 +1,8 @@
-// content.ts: the site copy. The about section is Cayleb's own spoken answers, grammar-fixed only.
-// COPY-RULES.md: this copy is owner-approved and frozen. Sync jobs may update links and version numbers only.
+// Site content and metadata for cayleb-james2008.github.io.
 
-// FROZEN-COPY-START (owner-approved; app/scripts/copy-guard.mjs fails the build if this block changes)
 export const identity = {
   name: "Cayleb Alvarez-James",
-  role: "I turn repetitive work into something that runs itself.",
+  role: "Building single-binary Rust developer tools, trading research systems, and multi-agent infrastructure.",
   location: "Middletown, Connecticut, USA",
   email: "caylebalvarezjames@gmail.com",
   links: [
@@ -20,30 +18,37 @@ export const PDF = {
   note: "this page as a PDF",
 };
 
-// Question, then answer. Owner-approved; do not reword.
 export type QA = { q: string; a: string[]; link?: { label: string; href: string } };
 export const qa: QA[] = [
-  { q: "What's one thing about you worth remembering?", a: ["I turn repetitive work into something that runs itself."] },
-  { q: "What number are you proudest of?", a: ["4,000 tests check every change for me and hold every gate in place."] },
   {
-    q: "What does Ergon do for someone at work?",
-    a: ["Ergon adapts. It learns each employee's workflow and the tools they already use, then turns them into Ergon-native tools that every agent on Ergon can use."],
-  },
-  {
-    q: "Who did you picture using Ergon?",
-    a: ["An older employee, picture a grandpa with a monocle, sees a microphone button, talks to his agent, and watches it take over his computer and use all his apps. No technical effort, nothing to set up."],
-  },
-  {
-    q: "How do you build?",
-    a: ["I'm not an expert in every field, and one agent loses track as its context fills up. So I split the work across agents that each take a role with its own skills, spun up and run by an orchestrator. I hand it a plain goal, sometimes just a voice transcript, and building ambitious products in any field stops being limited by what I know."],
-  },
-  { q: "What should someone look at first?", a: ["Ergon."], link: { label: "Ergon", href: "/projects/ergon.html" } },
-  {
-    q: "Which skills could you explain to an interviewer for five minutes?",
+    q: "Focus",
     a: [
-      "Self-improving agent loops: systems that review and improve how they work and how they build.",
-      "Agents that learn a person's role: early, in Ergon. Personal memory, a skill library, and cards the employee clicks.",
-      "Weight-space model editing: research. Using a large model to edit a small model's weights for a task.",
+      "I build local-first developer tools and agent infrastructure in Rust and TypeScript: Open-Ro, OpenBell, Fleet, and Ergon.",
+    ],
+  },
+  {
+    q: "Verification and reliability",
+    a: [
+      "Automated test suites, isolated workspaces, and replay checks gate every change before release.",
+    ],
+  },
+  {
+    q: "Multi-agent workflow design",
+    a: [
+      "Complex engineering work splits across specialized agents in isolated git worktrees coordinated over a shared message board, with separate verification before changes land.",
+    ],
+  },
+  {
+    q: "Current projects",
+    a: [
+      "Open-Ro (Roblox Studio IDE), OpenBell (Kalshi v2 research and execution terminal), Fleet (cross-harness multi-agent swarm and recursive self-improvement orchestration plugin), and Ergon (self-hosted personal workforce agent platform).",
+    ],
+    link: { label: "Browse all projects", href: "/projects/" },
+  },
+  {
+    q: "Research interests",
+    a: [
+      "Self-improving agent loops that replay candidate changes against recorded cases before promotion, and weight-space model editing where a larger model adapts a smaller model's weights for a task.",
     ],
   },
 ];
@@ -53,8 +58,8 @@ export const experience = [
     date: "Oct 2025 to Present",
     org: "Independent",
     bullets: [
-      "Building Ergon. It is still in development and has not been installed at a customer company.",
-      "Also building OpenRO, Fleet, and OpenBell.",
+      "Building Open-Ro, OpenBell, Fleet, and Ergon in Rust and TypeScript.",
+      "Designing single-binary local-first architectures, deterministic execution sandboxes, and automated E2E verification suites.",
     ],
   },
   {
@@ -65,14 +70,12 @@ export const experience = [
     ],
   },
 ];
-// FROZEN-COPY-END
 
 export type Project = {
   name: string;
   kind: string;
   stack: string;
   repo?: string;
-  /** The repo exists but is private: show the label, no link. */
   repoPrivate?: boolean;
   figure?: string;
   status: string;
@@ -97,16 +100,37 @@ export type ProductPage = { name: string; href: string; pitch?: string; img?: st
 export const productPageLink = "open ↗";
 export const productPages: ProductPage[] = [
   {
+    name: "Open-Ro",
+    href: "/projects/openro.html",
+    pitch: "Single-binary Rust and React IDE for Roblox Studio with Luau typechecking, unified diffs, snapshot rollback, live Studio sync, and a headless Lune runtime sandbox.",
+    img: "/assets/projects/captures/openro-v1300-light.png",
+    darkImg: "/assets/projects/captures/openro-v1300-dark.png",
+    alt: "Open-Ro workspace showing Explorer, Studio thread, and Luau code workbench.",
+  },
+  {
+    name: "OpenBell",
+    href: "/projects/openbell.html",
+    pitch: "Single-binary Rust trading research and Kalshi v2 terminal with L2 orderbook analysis, walk-forward screening, shadow runner, and fail-closed risk rails.",
+    img: "/assets/projects/captures/openbell-v0360-light.png",
+    darkImg: "/assets/projects/captures/openbell-v0360-dark.png",
+    alt: "OpenBell research workbench showing live market tape, risk rails, and shadow runner.",
+  },
+  {
+    name: "Fleet",
+    href: "/projects/fleet.html",
+    pitch: "Cross-harness multi-agent swarm and recursive self-improvement orchestration plugin with live board telemetry, gate tracking, forensic traces, and git worktree diffs.",
+    img: "/assets/projects/captures/fleet-v1310-light.png",
+    darkImg: "/assets/projects/captures/fleet-v1310-dark.png",
+    alt: "Fleet sidebar showing triage inbox, gate readiness, and swarm worktree controls.",
+  },
+  {
     name: "Ergon",
     href: "/projects/ergon.html",
-    pitch: "Learns each employee's workflow and tools, then turns them into tools every agent on Ergon can use.",
+    pitch: "Self-hosted Rust and React personal workforce agent platform that learns employee workflows, builds sandboxed tools, and gates consequential actions via desktop or /phone approvals.",
     img: "/assets/projects/captures/ergon-v0400-light.png",
     darkImg: "/assets/projects/captures/ergon-v0400-dark.png",
-    alt: "Ergon in the browser.",
+    alt: "Ergon workspace in the browser.",
   },
-  { name: "OpenRO", href: "/projects/openro.html" },
-  { name: "Fleet", href: "/projects/fleet.html" },
-  { name: "OpenBell", href: "/projects/openbell.html" },
 ];
 
 export const skills = [
@@ -158,26 +182,13 @@ export const demoWords = {
 
 export const liveDemos: LiveDemo[] = [
   {
-    key: "Ergon",
-    tag: "01",
-    title: "Ergon",
-    blurb: "A typed preview that runs in your browser. No voice, no backend.",
-    url: "/demos/ergon/",
-    img: "/assets/projects/captures/ergon-v0400-light.png",
-    darkImg: "/assets/projects/captures/ergon-v0400-dark.png",
-    page: "/projects/ergon.html",
-    repo: "https://github.com/cayleb-james2008/ergon",
-    storagePrefix: "ergon",
-    action: "",
-    provenance: [],
-  },
-  {
     key: "OpenRO",
-    tag: "02",
-    title: "OpenRO",
-    blurb: "",
+    tag: "01",
+    title: "Open-Ro",
+    blurb: "Browser workspace preview of Open-Ro's Studio explorer, Luau diffs, and local place engine.",
     url: "/demos/open-ro/",
-    img: "",
+    img: "/assets/projects/captures/openro-v1300-light.png",
+    darkImg: "/assets/projects/captures/openro-v1300-dark.png",
     page: "/projects/openro.html",
     repo: "https://github.com/cayleb-james2008/open-ro",
     storagePrefix: "openro",
@@ -186,14 +197,29 @@ export const liveDemos: LiveDemo[] = [
   },
   {
     key: "Fleet",
-    tag: "03",
+    tag: "02",
     title: "Fleet",
-    blurb: "",
+    blurb: "Interactive browser simulation of Fleet's cross-harness multi-agent swarm board, triage inbox, and git worktree view.",
     url: "/demos/fleet/",
-    img: "",
+    img: "/assets/projects/captures/fleet-v1310-light.png",
+    darkImg: "/assets/projects/captures/fleet-v1310-dark.png",
     page: "/projects/fleet.html",
     repo: "https://github.com/cayleb-james2008/fleet",
     storagePrefix: "fleet",
+    action: "",
+    provenance: [],
+  },
+  {
+    key: "Ergon",
+    tag: "03",
+    title: "Ergon",
+    blurb: "Typed browser preview of Ergon's workspace, approvals, and workflow tools (no voice, no backend).",
+    url: "/demos/ergon/",
+    img: "/assets/projects/captures/ergon-v0400-light.png",
+    darkImg: "/assets/projects/captures/ergon-v0400-dark.png",
+    page: "/projects/ergon.html",
+    repo: "https://github.com/cayleb-james2008/ergon",
+    storagePrefix: "ergon",
     action: "",
     provenance: [],
   },

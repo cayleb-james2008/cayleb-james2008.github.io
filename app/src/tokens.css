@@ -1,21 +1,5 @@
-/* house-frontend tokens: the ONE source for colour, radius, shadow, spacing and type.
- *
- * Look: the "Square UI" kit, as measured and written down in
- *   skill/references/square-ui-spec.md   (called SPEC below; the owner's notes and numbers, no kit artwork)
- * Light is the default. Dark is selected by [data-theme="dark"], or by the system
- * preference when no data-theme attribute is set on <html>.
- *
- * Source labels, used beside every value (the same words square-ui-spec.md uses):
- *   MEASURED   read from the kit pictures by square-ui-spec.md (that file marks them "M")
- *   ESTIMATED  1x CSS size derived from 2x-3x exports, +/- 1px (square-ui-spec.md marks them "E")
- *   DERIVED    chosen here from the measured set; no kit picture shows it
- *   OWNER      the owner's own rule, which overrides the kit where they differ
- *
- * OWNER type rule (2026-11-10, "TOO SMALL" about 8 to 13px text): body text is never
- * below 14px and nothing a person reads is below 12px. square-ui-spec.md lists 11px labels and
- * 9px kbd text; they are raised to 12px here and marked OWNER.
- *
- * Imported by starter/src/index.css (as ../../references/tokens.css) after `@import "tailwindcss"`.
+/* Design tokens: colour, radius, shadow, spacing, and typography.
+ * Light is the default. Dark is selected by [data-theme="dark"], or by system preference.
  */
 
 /* ---------- 1. Light theme (default) ---------- */

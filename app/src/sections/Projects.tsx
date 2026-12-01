@@ -140,9 +140,6 @@ function ProjectCard({ p, onOpenDemo }: { p: Project; onOpenDemo: (key: string) 
   );
 }
 
-// All four product cards carry a capture of the current build. (The Fleet card's drawn model was retired in the
-// capture pass, 18 November 2026, once a real capture of fleet-rs existed to take its place.)
-
 function ProductPageCard({ p, dark }: { p: ProductPage; dark: boolean }) {
   return (
     <a
