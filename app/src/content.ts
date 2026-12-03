@@ -53,7 +53,13 @@ export const qa: QA[] = [
   },
 ];
 
-export const experience = [
+export type Example = {
+  shots: { src: string; alt: string; caption: string; width: number; height: number }[];
+  credit: string;
+  link: { label: string; href: string };
+};
+
+export const experience: { date: string; org: string; bullets: string[]; example?: Example }[] = [
   {
     date: "Oct 2025 to Present",
     org: "Independent",
@@ -67,7 +73,28 @@ export const experience = [
     org: "Furniture Installer · a Connecticut furniture company",
     bullets: [
       "Furniture installation work, full-time.",
+      "Asked to make a 57-page booth installation manual readable. Rebuilt it with Claude as a 25-page step-by-step guide, then turned the method into a reusable skill.",
     ],
+    example: {
+      shots: [
+        {
+          src: "/assets/examples/booth-before.png",
+          alt: "Two pages of the original manual: line drawings, part codes and a hex key icon, with no written instructions.",
+          caption: "Before: manual pages 17 and 18",
+          width: 1624,
+          height: 1074,
+        },
+        {
+          src: "/assets/examples/booth-after.png",
+          alt: "Step 9 of the new guide: bolts and tools listed, two written actions, a warning about what the manual does not show, a checkpoint, and the drawings.",
+          caption: "After: step 9 of the guide",
+          width: 1614,
+          height: 946,
+        },
+      ],
+      credit: "Original drawings are from the manufacturer's manual.",
+      link: { label: "The skill on GitHub", href: "https://github.com/cayleb-james2008/cayleb-james2008/tree/main/skills" },
+    },
   },
 ];
 

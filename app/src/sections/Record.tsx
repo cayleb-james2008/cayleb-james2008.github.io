@@ -4,7 +4,7 @@ import { Expandable, ExpandableContent, ExpandableTrigger } from "@/components/u
 import { InView } from "@/components/ui/in-view";
 import { cn } from "@/lib/utils";
 import { dur } from "@/motion";
-import { additional, education, experience, qa } from "@/content";
+import { additional, education, experience, qa, type Example } from "@/content";
 
 // Profile summary, experience, additional work, and education sections.
 export function Summary() {
@@ -39,6 +39,35 @@ export function Summary() {
   );
 }
 
+// A before and after pair under an experience entry. Each picture opens at full size.
+function BeforeAfter({ example }: { example: Example }) {
+  return (
+    <div className="mt-4 grid max-w-[68ch] gap-3">
+      <div className="grid items-start gap-3 sm:grid-cols-2">
+        {example.shots.map((shot) => (
+          <figure key={shot.src} className="grid gap-1.5">
+            <figcaption className="text-sm text-ink-2">{shot.caption}</figcaption>
+            <a
+              href={shot.src}
+              aria-label={`Open full size. ${shot.caption}`}
+              className="block overflow-hidden rounded-[9px] border border-hairline bg-white outline-none hover:border-blue active:opacity-80 focus-visible:ring-2 focus-visible:ring-blue"
+            >
+              <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" className="block h-auto w-full" />
+            </a>
+          </figure>
+        ))}
+      </div>
+      <p className="text-xs text-ink-2">{example.credit}</p>
+      <a
+        href={example.link.href}
+        className="inline-block w-fit rounded-[4px] font-mono text-xs text-ink-2 underline underline-offset-4 outline-none hover:text-ink active:text-blue focus-visible:ring-2 focus-visible:ring-blue"
+      >
+        {`${example.link.label} ↗`}
+      </a>
+    </div>
+  );
+}
+
 function ExperienceEntry({ e }: { e: (typeof experience)[number] }) {
   // Open on arrival: every bullet is in the default view. The trigger folds the entry to its line and back.
   const [open, setOpen] = useState(true);
@@ -60,6 +89,7 @@ function ExperienceEntry({ e }: { e: (typeof experience)[number] }) {
             <li key={b.slice(0, 40)}>{b}</li>
           ))}
         </ul>
+        {e.example && <BeforeAfter example={e.example} />}
       </ExpandableContent>
     </Expandable>
   );
