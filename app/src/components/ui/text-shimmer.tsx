@@ -39,24 +39,15 @@ function TextShimmerComponent({
   return (
     <MotionComponent
       className={cn(
-        'relative inline-block bg-[length:250%_100%,auto] bg-clip-text',
-        'text-transparent [--base-color:var(--ink-2)] [--base-gradient-color:var(--ink)]',
-        '[background-repeat:no-repeat,padding-box] [--bg:linear-gradient(90deg,transparent_calc(50%-var(--spread)),var(--base-gradient-color),transparent_calc(50%+var(--spread)))]',
+        'relative inline-block text-ink',
         className
       )}
-      initial={{ backgroundPosition: '100% center' }}
-      animate={{ backgroundPosition: '0% center' }}
+      initial={{ opacity: 0.78 }}
+      animate={{ opacity: 1 }}
       transition={{
-        repeat: Infinity,
-        duration,
-        ease: 'linear',
+        duration: Math.min(duration, 0.35),
+        ease: 'easeOut',
       }}
-      style={
-        {
-          '--spread': `${dynamicSpread}px`,
-          backgroundImage: `var(--bg), linear-gradient(var(--base-color), var(--base-color))`,
-        } as React.CSSProperties
-      }
     >
       {children}
     </MotionComponent>

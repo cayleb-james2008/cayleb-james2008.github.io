@@ -28,7 +28,6 @@ function CaptureFigure({ c, onOpenDemo }: { c: Capture; onOpenDemo: () => void }
       </a>
       <figcaption className="grid gap-1 border-t border-hairline p-3 font-mono text-xs text-ink-2">
         <span className="inline-flex items-center gap-2">
-          <span className="size-1.5 shrink-0 rounded-full bg-ink-3" aria-hidden />
           {c.label}
         </span>
         <span className="text-pretty">{c.spec}</span>
@@ -161,7 +160,7 @@ export function Projects({ onOpenDemo }: { onOpenDemo: (key: string) => void }) 
   return (
     <InView>
       <section id="projects" aria-labelledby="projects-label" className="scroll-mt-6 grid gap-6 border-t border-hairline py-12 grid-cols-1 md:grid-cols-[12rem_1fr] md:gap-10">
-        <h2 id="projects-label" className="font-mono text-xs uppercase tracking-wider text-ink-2" data-answers="3">projects</h2>
+        <h2 id="projects-label" className="font-sans text-sm font-medium text-ink-2" data-answers="3">projects</h2>
         <div className="grid gap-5 grid-cols-1 md:grid-cols-2">
           <div className="grid gap-4 md:col-span-2">
             <div className="grid gap-5 grid-cols-1 md:grid-cols-2">

@@ -79,23 +79,11 @@ export type PillIndicatorProps = {
 
 export const PillIndicator = ({
   variant = "success",
-  pulse = false,
 }: PillIndicatorProps) => (
   <span className="relative flex size-2">
-    {pulse && (
-      <span
-        className={cn(
-          "absolute inline-flex h-full w-full animate-ping rounded-full opacity-75",
-          variant === "success" && "bg-dot-green",
-          variant === "error" && "bg-unread",
-          variant === "warning" && "bg-dot-amber",
-          variant === "info" && "bg-blue"
-        )}
-      />
-    )}
     <span
       className={cn(
-        "relative inline-flex size-2 rounded-full",
+        "relative inline-flex size-2 rounded-[2px]",
         variant === "success" && "bg-dot-green",
         variant === "error" && "bg-unread",
         variant === "warning" && "bg-dot-amber",

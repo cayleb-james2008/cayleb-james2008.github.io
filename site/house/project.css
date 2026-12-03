@@ -295,3 +295,65 @@ body.project-page {
   .record-table tr { padding: 12px 0; border-bottom: 1px solid var(--hairline); }
   .record-table th, .record-table td { padding: 2px 0; border-bottom: 0; }
 }
+
+/* ---------- shared procedural craft + tactile Arc copy/scrollspy controls across all 20+ public project pages ---------- */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  width: 100%;
+  height: 2px;
+  background: var(--blue);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reading-progress { display: none; }
+}
+
+.project-index a[aria-current="location"] {
+  background: var(--track);
+  color: var(--ink);
+}
+
+.arc-copy-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink-2);
+  font: 500 var(--text-xs)/1 var(--font-mono);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  touch-action: manipulation;
+  transition: background-color var(--dur-press) var(--ease-house), border-color var(--dur-press) var(--ease-house), color var(--dur-press) var(--ease-house), transform var(--dur-press) var(--ease-house);
+}
+.project-index .arc-copy-chip { margin-left: auto; }
+.arc-copy-chip:hover { background: var(--board); border-color: var(--line-strong); color: var(--ink); }
+.arc-copy-chip:active { background: var(--track); transform: scale(0.97); }
+.arc-copy-chip:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.arc-copy-chip[data-copy-state="copied"] { color: var(--dot-green); border-color: var(--line-strong); }
+.arc-pre-wrap { position: relative; }
+.arc-pre-wrap .arc-copy-chip { position: absolute; top: 8px; right: 8px; }
+
+@media (max-width: 639px), (pointer: coarse) {
+  .arc-copy-chip { min-height: 44px; padding: 0 12px; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .viz, .cap-card {
+    transition: border-color var(--dur-swap) var(--ease-house), box-shadow var(--dur-swap) var(--ease-house);
+  }
+  .viz:hover, .cap-card:hover, .pp-card:hover {
+    border-color: var(--line-strong);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 4px 14px rgb(16 24 40 / 0.05);
+  }
+}

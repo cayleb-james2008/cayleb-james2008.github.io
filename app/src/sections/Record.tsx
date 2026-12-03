@@ -11,7 +11,7 @@ export function Summary() {
   return (
     <InView>
       <section id="summary" aria-labelledby="summary-label" className="scroll-mt-6 grid gap-4 border-t border-hairline py-12 grid-cols-1 md:grid-cols-[12rem_1fr] md:gap-10">
-        <h2 id="summary-label" className="font-mono text-xs uppercase tracking-wider text-ink-2" data-answers="3">about</h2>
+        <h2 id="summary-label" className="font-sans text-sm font-medium text-ink-2" data-answers="3">about</h2>
         <dl className="grid max-w-[68ch] gap-6">
           {qa.map((item) => (
             <div key={item.q} className="grid gap-1.5">
@@ -69,7 +69,7 @@ export function Experience() {
   return (
     <InView>
       <section id="experience" aria-labelledby="experience-label" className="scroll-mt-6 grid gap-6 border-t border-hairline py-12 grid-cols-1 md:grid-cols-[12rem_1fr] md:gap-10">
-        <h2 id="experience-label" className="font-mono text-xs uppercase tracking-wider text-ink-2" data-answers="5">experience</h2>
+        <h2 id="experience-label" className="font-sans text-sm font-medium text-ink-2" data-answers="5">experience</h2>
         <div className="flex flex-col gap-10">
           {experience.map((e) => (
             <ExperienceEntry key={e.org} e={e} />
@@ -85,7 +85,7 @@ export function Background() {
     <>
       <InView>
         <section id="additional" aria-labelledby="additional-label" className="scroll-mt-6 grid gap-6 border-t border-hairline py-12 grid-cols-1 md:grid-cols-[12rem_1fr] md:gap-10">
-          <h2 id="additional-label" className="font-mono text-xs uppercase tracking-wider text-ink-2">additional experience</h2>
+          <h2 id="additional-label" className="font-sans text-sm font-medium text-ink-2">additional experience</h2>
           <ul className="grid gap-4 sm:grid-cols-3">
             {additional.map((a) => (
               <li key={a.org} className="grid gap-1 rounded-[9px] border border-hairline bg-surface p-4">
@@ -99,7 +99,7 @@ export function Background() {
       </InView>
       <InView>
         <section id="education" aria-labelledby="education-label" className="scroll-mt-6 grid gap-6 border-t border-hairline py-12 grid-cols-1 md:grid-cols-[12rem_1fr] md:gap-10">
-          <h2 id="education-label" className="font-mono text-xs uppercase tracking-wider text-ink-2" data-answers="6">education</h2>
+          <h2 id="education-label" className="font-sans text-sm font-medium text-ink-2" data-answers="6">education</h2>
           <div className="grid gap-2 rounded-[9px] border border-hairline bg-surface p-5">
             <p className="text-ui font-medium text-ink">{education.school}</p>
             <p className="font-mono text-xs text-ink-2">{education.date}</p>

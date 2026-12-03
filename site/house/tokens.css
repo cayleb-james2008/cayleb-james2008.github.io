@@ -11,7 +11,9 @@
 @font-face { font-family: "Geist Mono"; font-weight: 700; font-style: normal; font-display: swap; src: url("../../fonts/GeistMono-Bold.woff2") format("woff2"), url("../../fonts/GeistMono-Bold.ttf") format("truetype"); }
 
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
+  &:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+  &:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
 
   /* surfaces: canvas behind, board for tints, surface for cards */
   --canvas: #f0f2f5;
@@ -20,6 +22,7 @@
   --hairline: #e3e7eb;
   --line-strong: #c9cfd9;   /* a hairline that must read as a line: flow rails, check marks (derived: ink at 22% on the hairline) */
   --track: #eceff5;
+  --raised: #ffffff;
 
   /* text */
   --ink: #13151a;
@@ -54,6 +57,7 @@
   --scrim: rgb(16 24 40 / 0.45);
   --shadow-ink: rgb(16 24 40 / 0.18);
   --shadow-float: 0 12px 32px -12px rgb(16 24 40 / 0.28), 0 1px 2px rgb(16 24 40 / 0.08);
+  --elev-lift: var(--shadow-float);
 
   /* the texture slab of the primary action (the Cult UI Texture Button, as the résumé page has it) */
   --slab-top: #262626;
@@ -66,12 +70,12 @@
   /* type */
   --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --text-xs: 12px;     --text-xs-lh: 16px;     /* labels, notes, ids, counts */
-  --text-sm: 14px;     --text-sm-lh: 20px;     /* rows, captions, lists, controls */
-  --text-ui: 15px;     --text-ui-lh: 24px;     /* reading text, card titles */
-  --text-base: 16px;   --text-base-lh: 24px;   /* leads */
-  --text-title: 20px;  --text-title-lh: 28px;  /* figure titles */
-  --text-display: clamp(36px, 5vw, 56px);      /* the page title (the résumé page's name size) */
+  --text-xs: 0.75rem;      --text-xs-lh: 1.3333;   /* labels, notes, ids, counts */
+  --text-sm: 0.875rem;     --text-sm-lh: 1.4286;   /* rows, captions, lists, controls */
+  --text-ui: 0.9375rem;    --text-ui-lh: 1.6;      /* reading text, card titles */
+  --text-base: 1rem;       --text-base-lh: 1.5;    /* leads */
+  --text-title: 1.25rem;   --text-title-lh: 1.4;   /* figure titles */
+  --text-display: clamp(2.25rem, 5vw, 3.5rem);     /* the page title (the résumé page's name size) */
 
   /* shape and space (4 px steps) */
   --radius-control: 10px;
@@ -100,47 +104,56 @@
 }
 
 :root[data-theme="dark"] {
-  color-scheme: dark;
-  --canvas: #0e1013;
-  --board: #12151a;
-  --surface: #181b21;
-  --hairline: #272b34;
-  --line-strong: #3a4050;
-  --track: #20242c;
-  --ink: #eceef2;
-  --ink-2: #9aa1b2;
-  --blue: #4a86ff;
-  --blue-fg: #0b1220;
-  --blue-hover: #6b9bff;
-  --blue-soft: rgba(74, 134, 255, 0.14);
-  --ink-button: #eceef2;
-  --ink-button-fg: #14161b;
-  --slab-top: #e5e5e5;
-  --slab-bottom: #fafafa;
-  --slab-ring: rgb(0 0 0 / 0.9);
-  --slab-fg: rgb(0 0 0 / 0.8);
-  --slab-hover: rgb(0 0 0 / 0.06);
-  --slab-press: rgb(0 0 0 / 0.14);
-
-  --ink-subtle: #8a92a4;
-  --field-line: #6a7285;
-  --ok-ink: #4dc296;
-  --warn-ink: #f5a524;
-  --danger-ink: #ff7a6b;
-  --ok-fill: var(--dot-green);   --on-ok: #13151a;
-  --warn-fill: var(--dot-amber); --on-warn: #13151a;
-  --danger-fill: #e0603a;        --on-danger: #13151a;
-  --ok-wash: rgb(77 194 150 / 0.16);
-  --warn-wash: rgb(245 165 36 / 0.16);
-  --danger-wash: rgb(255 122 107 / 0.16);
-  --scrim: rgb(0 0 0 / 0.6);
   --shadow-ink: rgb(0 0 0 / 0.55);
   --shadow-float: 0 12px 32px -12px rgb(0 0 0 / 0.6);
 }
 
-/* With no script at all the system scheme still decides. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
+    --shadow-ink: rgb(0 0 0 / 0.55);
+    --shadow-float: 0 12px 32px -12px rgb(0 0 0 / 0.6);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --canvas: light-dark(#f0f2f5, #0e1013);
+    --board: light-dark(#f5f7fa, #12151a);
+    --surface: light-dark(#ffffff, #181b21);
+    --hairline: light-dark(#e3e7eb, #272b34);
+    --line-strong: light-dark(#c9cfd9, #3a4050);
+    --track: light-dark(#eceff5, #20242c);
+    --raised: light-dark(#ffffff, #2d323c);
+    --ink: light-dark(#13151a, #eceef2);
+    --ink-2: light-dark(#616a81, #9aa1b2);
+    --blue: light-dark(#1562fc, #4a86ff);
+    --blue-fg: light-dark(#ffffff, #0b1220);
+    --blue-hover: light-dark(#0f52d6, #6b9bff);
+    --blue-soft: light-dark(#e8f0ff, rgb(74 134 255 / 0.14));
+    --ink-button: light-dark(#14161b, #eceef2);
+    --ink-button-fg: light-dark(#ffffff, #14161b);
+    --ink-subtle: light-dark(#616a81, #8a92a4);
+    --field-line: light-dark(#7b849a, #6a7285);
+    --ok-ink: light-dark(#0b6b46, #4dc296);
+    --warn-ink: light-dark(#8a5a00, #f5a524);
+    --danger-ink: light-dark(#b42318, #ff7a6b);
+    --danger-fill: light-dark(#bd411d, #e0603a);
+    --on-danger: light-dark(#ffffff, #13151a);
+    --ok-wash: light-dark(rgb(77 194 150 / 0.18), rgb(77 194 150 / 0.16));
+    --warn-wash: light-dark(rgb(245 165 36 / 0.2), rgb(245 165 36 / 0.16));
+    --danger-wash: light-dark(rgb(189 65 29 / 0.12), rgb(255 122 107 / 0.16));
+    --scrim: light-dark(rgb(16 24 40 / 0.45), rgb(0 0 0 / 0.6));
+    --slab-top: light-dark(#262626, #e5e5e5);
+    --slab-bottom: light-dark(#000000, #fafafa);
+    --slab-ring: light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.9));
+    --slab-fg: light-dark(rgb(255 255 255 / 0.9), rgb(0 0 0 / 0.8));
+    --slab-hover: light-dark(rgb(255 255 255 / 0.12), rgb(0 0 0 / 0.06));
+    --slab-press: light-dark(rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.14));
+  }
+}
+
+@supports not (color: light-dark(white, black)) {
+  :root[data-theme="dark"] {
     color-scheme: dark;
     --canvas: #0e1013;
     --board: #12151a;
@@ -148,6 +161,7 @@
     --hairline: #272b34;
     --line-strong: #3a4050;
     --track: #20242c;
+    --raised: #2d323c;
     --ink: #eceef2;
     --ink-2: #9aa1b2;
     --blue: #4a86ff;
@@ -174,8 +188,46 @@
     --warn-wash: rgb(245 165 36 / 0.16);
     --danger-wash: rgb(255 122 107 / 0.16);
     --scrim: rgb(0 0 0 / 0.6);
-    --shadow-ink: rgb(0 0 0 / 0.55);
-    --shadow-float: 0 12px 32px -12px rgb(0 0 0 / 0.6);
+  }
+
+  /* With no script at all the system scheme still decides. */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      color-scheme: dark;
+      --canvas: #0e1013;
+      --board: #12151a;
+      --surface: #181b21;
+      --hairline: #272b34;
+      --line-strong: #3a4050;
+      --track: #20242c;
+      --raised: #2d323c;
+      --ink: #eceef2;
+      --ink-2: #9aa1b2;
+      --blue: #4a86ff;
+      --blue-fg: #0b1220;
+      --blue-hover: #6b9bff;
+      --blue-soft: rgba(74, 134, 255, 0.14);
+      --ink-button: #eceef2;
+      --ink-button-fg: #14161b;
+      --slab-top: #e5e5e5;
+      --slab-bottom: #fafafa;
+      --slab-ring: rgb(0 0 0 / 0.9);
+      --slab-fg: rgb(0 0 0 / 0.8);
+      --slab-hover: rgb(0 0 0 / 0.06);
+      --slab-press: rgb(0 0 0 / 0.14);
+      --ink-subtle: #8a92a4;
+      --field-line: #6a7285;
+      --ok-ink: #4dc296;
+      --warn-ink: #f5a524;
+      --danger-ink: #ff7a6b;
+      --ok-fill: var(--dot-green);   --on-ok: #13151a;
+      --warn-fill: var(--dot-amber); --on-warn: #13151a;
+      --danger-fill: #e0603a;        --on-danger: #13151a;
+      --ok-wash: rgb(77 194 150 / 0.16);
+      --warn-wash: rgb(245 165 36 / 0.16);
+      --danger-wash: rgb(255 122 107 / 0.16);
+      --scrim: rgb(0 0 0 / 0.6);
+    }
   }
 }
 

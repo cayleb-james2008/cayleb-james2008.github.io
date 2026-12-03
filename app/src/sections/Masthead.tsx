@@ -1,6 +1,7 @@
-import { Copy, Moon, Settings, Sun } from "lucide-react";
+import { Monitor, Moon, Settings, Sun } from "lucide-react";
 import { toast } from "sonner";
 import { Drawer } from "vaul";
+import { CopyButton } from "@/components/arc/copy-button";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control";
@@ -11,16 +12,11 @@ import { tapTarget } from "@/lib/utils";
 
 // Region B1: the name row. Who he is, how to reach him, the PDF, and a quiet Settings popover for Appearance.
 export function Masthead() {
-  const { theme, setTheme } = useTheme();
+  const { mode, setMode } = useTheme();
   // The surname keeps its hyphen on one line: the name breaks between the words, never inside "Alvarez-James".
   const [first, ...rest] = identity.name.split(" ");
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(identity.email);
-      toast.success(`Copied ${identity.email} to the clipboard.`, { id: "copy-email" });
-    } catch {
-      toast(`Could not reach the clipboard. The address is ${identity.email}.`, { id: "copy-email" });
-    }
+  const notifyCopied = () => {
+    toast.success(`Copied ${identity.email} to the clipboard.`, { id: "copy-email" });
   };
   return (
     <header className="flex flex-col gap-6 pt-10 md:flex-row md:items-start md:justify-between">
@@ -35,9 +31,13 @@ export function Masthead() {
             <a className={`${tapTarget} font-mono text-xs text-ink-2 underline-offset-4 hover:text-ink hover:underline active:text-blue`} href={`mailto:${identity.email}`}>
               {identity.email}
             </a>
-            <Button variant="outline" size="icon-sm" className="max-sm:size-11" onClick={copyEmail} aria-label={`Copy email address ${identity.email}`}>
-              <Copy className="size-3.5" strokeWidth={1.5} aria-hidden />
-            </Button>
+            <CopyButton
+              iconOnly
+              variant="outline"
+              value={identity.email}
+              label={`Copy email address ${identity.email}`}
+              onCopied={notifyCopied}
+            />
           </li>
           {identity.links.map((l) => (
             <li key={l.href} className="flex min-h-7 items-center">
@@ -67,25 +67,34 @@ export function Masthead() {
                 <Settings className="size-4" strokeWidth={1.5} aria-hidden />
               </Button>
             </PopoverTrigger>
-            <PopoverContent align="end" sideOffset={8} className="w-64 rounded-[14px] border-hairline bg-surface p-4 text-ink shadow-lift">
-              <p className="font-mono text-xs uppercase tracking-wider text-ink-2">Settings</p>
+            <PopoverContent align="end" sideOffset={8} className="w-[19.5rem] max-w-[calc(100vw-24px)] rounded-[14px] border-hairline bg-surface p-4 text-ink shadow-lift">
+              <p className="font-sans text-sm font-medium text-ink-2">Settings</p>
               <div className="mt-3 flex items-center justify-between gap-3">
                 <span className="text-sm font-medium text-ink">Appearance</span>
                 <SegmentedControl size="sm" aria-label="Appearance" id="themeBtn">
                   <SegmentedControlItem
-                    aria-pressed={theme === "light"}
-                    data-pressed={theme === "light" ? "" : undefined}
-                    onClick={() => setTheme("light")}
-                    className="gap-1.5 px-2.5 text-xs"
+                    aria-pressed={mode === "system"}
+                    data-pressed={mode === "system" ? "" : undefined}
+                    onClick={() => setMode("system")}
+                    className="gap-1 px-2 text-xs"
+                  >
+                    <Monitor className="size-3.5" strokeWidth={1.5} aria-hidden />
+                    System
+                  </SegmentedControlItem>
+                  <SegmentedControlItem
+                    aria-pressed={mode === "light"}
+                    data-pressed={mode === "light" ? "" : undefined}
+                    onClick={() => setMode("light")}
+                    className="gap-1 px-2 text-xs"
                   >
                     <Sun className="size-3.5" strokeWidth={1.5} aria-hidden />
                     Light
                   </SegmentedControlItem>
                   <SegmentedControlItem
-                    aria-pressed={theme === "dark"}
-                    data-pressed={theme === "dark" ? "" : undefined}
-                    onClick={() => setTheme("dark")}
-                    className="gap-1.5 px-2.5 text-xs"
+                    aria-pressed={mode === "dark"}
+                    data-pressed={mode === "dark" ? "" : undefined}
+                    onClick={() => setMode("dark")}
+                    className="gap-1 px-2 text-xs"
                   >
                     <Moon className="size-3.5" strokeWidth={1.5} aria-hidden />
                     Dark
@@ -109,9 +118,13 @@ export function Masthead() {
                     <a className={`${tapTarget} font-mono text-xs text-ink-2 underline-offset-4 hover:underline`} href={`mailto:${identity.email}`}>
                       {identity.email}
                     </a>
-                    <Button variant="outline" size="icon-sm" className="max-sm:size-11" onClick={copyEmail} aria-label={`Copy email address ${identity.email}`}>
-                      <Copy className="size-3.5" strokeWidth={1.5} aria-hidden />
-                    </Button>
+                    <CopyButton
+                      iconOnly
+                      variant="outline"
+                      value={identity.email}
+                      label={`Copy email address ${identity.email}`}
+                      onCopied={notifyCopied}
+                    />
                   </li>
                   {identity.links.map((l) => (
                     <li key={l.href}>

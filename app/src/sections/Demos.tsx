@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { motion } from "motion/react";
 import { toast } from "sonner";
 import { useTheme } from "@/chrome/theme";
-import { Button } from "@/components/ui/button";
+import { ConfirmMorph } from "@/components/arc/confirm-morph";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs";
 import { InView } from "@/components/ui/in-view";
 import { demoWords, liveDemos } from "@/content";
@@ -62,7 +62,7 @@ export function Demos({ tab, onTab }: { tab: string; onTab: (key: string) => voi
     <InView>
       <section id="live-demos" aria-labelledby="demos-label" className="scroll-mt-6 grid gap-6 border-t border-hairline py-12 grid-cols-1 md:grid-cols-[12rem_1fr] md:gap-10">
         <div className="grid content-start gap-2">
-          <h2 id="demos-label" className="font-mono text-xs uppercase tracking-wider text-ink-2" data-answers="4">live apps</h2>
+          <h2 id="demos-label" className="font-sans text-sm font-medium text-ink-2" data-answers="4">live apps</h2>
           <p className="font-mono text-xs text-ink-2">{demoWords.count}</p>
         </div>
         <Tabs value={tab} onValueChange={(v) => onTab(String(v))}>
@@ -137,14 +137,16 @@ export function Demos({ tab, onTab }: { tab: string; onTab: (key: string) => voi
                     >
                       GitHub ↗
                     </a>
-                    <Button
-                      variant="link"
-                      size="xs"
-                      onClick={() => resetDemo(d.key, d.storagePrefix)}
-                      className="h-6 w-fit px-0 font-mono text-xs font-normal text-ink-2 hover:text-ink active:text-blue max-sm:h-11"
-                    >
-                      reset workspace
-                    </Button>
+                    <ConfirmMorph
+                      label="Reset workspace"
+                      prompt="Reset local workspace?"
+                      confirmLabel="Reset"
+                      cancelLabel="Cancel"
+                      pendingLabel="Resetting"
+                      doneLabel="Workspace reset"
+                      onConfirm={() => resetDemo(d.key, d.storagePrefix)}
+                      className="max-sm:min-h-11"
+                    />
                   </div>
                 </motion.div>
               </TabsPanel>

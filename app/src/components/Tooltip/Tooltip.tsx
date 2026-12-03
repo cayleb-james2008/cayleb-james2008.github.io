@@ -66,7 +66,7 @@ const Tooltip = React.forwardRef<
                 "bg-ink-button",
                 // transition
                 "will-change-[transform,opacity]",
-                "data-[side=bottom]:animate-slide-down-and-fade data-[side=left]:animate-slide-left-and-fade data-[side=right]:animate-slide-right-and-fade data-[side=top]:animate-slide-up-and-fade data-[state=closed]:animate-hide",
+                "motion-reduce:animate-none data-[side=bottom]:animate-slide-down-and-fade data-[side=left]:animate-slide-left-and-fade data-[side=right]:animate-slide-right-and-fade data-[side=top]:animate-slide-up-and-fade data-[state=closed]:animate-hide",
                 className,
               )}
               {...props}

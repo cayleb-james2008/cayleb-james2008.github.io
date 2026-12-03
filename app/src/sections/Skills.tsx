@@ -17,7 +17,7 @@ export function Skills() {
     <InView>
       <section id="skills" aria-labelledby="skills-label" className="scroll-mt-6 grid gap-6 border-t border-hairline py-12 grid-cols-1 md:grid-cols-[12rem_1fr] md:gap-10">
         <div className="grid content-start gap-3">
-          <h2 id="skills-label" className="font-mono text-xs uppercase tracking-wider text-ink-2" data-answers="6">skills</h2>
+          <h2 id="skills-label" className="font-sans text-sm font-medium text-ink-2" data-answers="6">skills</h2>
           <Input
             type="search"
             value={q}

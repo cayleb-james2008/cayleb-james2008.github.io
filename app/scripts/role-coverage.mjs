@@ -43,6 +43,7 @@ const FILES = {
   "kibo-ui/pill": ["Kibo UI", "Pill", true], "kibo-ui/avatar-stack": ["Kibo UI", "Avatar Stack", true],
   "SparkChart/SparkChart": ["Tremor", "Spark chart", true], "ProgressCircle/ProgressCircle": ["Tremor", "Progress Circle", true], "Tracker/Tracker": ["Tremor", "Tracker", true],
   "BarList/BarList": ["Tremor", "Bar List", true], "CategoryBar/CategoryBar": ["Tremor", "Category Bar", true], "Tooltip/Tooltip": ["Tremor", "Tremor Tooltip", true],
+  "arc/copy-button": null, "arc/confirm-morph": null,
   "ui/card": null, "ui/command": null, "ui/context-menu": null, "ui/dialog": null, "ui/popover": null, "ui/scroll-area": null,
 };
 // A package -> library, and which of its exports are parts (the rest, such as MotionConfig, are plumbing).
