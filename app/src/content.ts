@@ -2,7 +2,7 @@
 
 export const identity = {
   name: "Cayleb Alvarez-James",
-  role: "Building tools that make AI simple and autonomous, so anyone can get the most out of it.",
+  role: "Building simple, autonomous AI tools.",
   location: "Middletown, Connecticut, USA",
   email: "caylebalvarezjames@gmail.com",
   links: [
@@ -41,7 +41,7 @@ export const qa: QA[] = [
   {
     q: "Current projects",
     a: [
-      "Open-Ro (Roblox Studio IDE), OpenBell (Kalshi v2 research and execution terminal), Fleet (cross-harness multi-agent swarm and recursive self-improvement orchestration plugin), and Ergon (self-hosted personal workforce agent platform).",
+      "Open-Ro (Roblox Studio IDE), OpenBell (Kalshi v2 research and execution terminal), Fleet (multi-agent control center), and Ergon (self-hosted personal workforce agent platform).",
     ],
     link: { label: "Browse all projects", href: "/projects/" },
   },
@@ -59,8 +59,7 @@ export const experience = [
     org: "Independent",
     bullets: [
       "Building Open-Ro, OpenBell, Fleet, and Ergon in Rust and TypeScript.",
-      "Designing single-binary local-first architectures, deterministic execution sandboxes, and automated E2E verification suites.",
-    ],
+          ],
   },
   {
     date: "Sep 2026 to Present",
@@ -102,7 +101,7 @@ export const productPages: ProductPage[] = [
   {
     name: "Open-Ro",
     href: "/projects/openro.html",
-    pitch: "Single-binary Rust and React IDE for Roblox Studio with Luau typechecking, unified diffs, snapshot rollback, live Studio sync, and a headless Lune runtime sandbox.",
+    pitch: "AI IDE for Roblox Studio, written in Rust and React, with Luau diffs, snapshot rollback, and live Studio sync.",
     img: "/assets/projects/captures/openro-v1300-light.png",
     darkImg: "/assets/projects/captures/openro-v1300-dark.png",
     alt: "Open-Ro workspace showing Explorer, Studio thread, and Luau code workbench.",
@@ -110,7 +109,7 @@ export const productPages: ProductPage[] = [
   {
     name: "OpenBell",
     href: "/projects/openbell.html",
-    pitch: "Single-binary Rust trading research and Kalshi v2 terminal with L2 orderbook analysis, walk-forward screening, shadow runner, and fail-closed risk rails.",
+    pitch: "Trading research and Kalshi v2 terminal in Rust, with risk limits and a kill switch.",
     img: "/assets/projects/captures/openbell-v0360-light.png",
     darkImg: "/assets/projects/captures/openbell-v0360-dark.png",
     alt: "OpenBell research workbench showing live market tape, risk rails, and shadow runner.",
@@ -118,7 +117,7 @@ export const productPages: ProductPage[] = [
   {
     name: "Fleet",
     href: "/projects/fleet.html",
-    pitch: "Cross-harness multi-agent swarm and recursive self-improvement orchestration plugin with live board telemetry, gate tracking, forensic traces, and git worktree diffs.",
+    pitch: "Control center for multi-agent work across Antigravity, OpenCode, Claude Code, and Hermes.",
     img: "/assets/projects/captures/fleet-v1310-light.png",
     darkImg: "/assets/projects/captures/fleet-v1310-dark.png",
     alt: "Fleet sidebar showing triage inbox, gate readiness, and swarm worktree controls.",
@@ -126,7 +125,7 @@ export const productPages: ProductPage[] = [
   {
     name: "Ergon",
     href: "/projects/ergon.html",
-    pitch: "Self-hosted Rust and React personal workforce agent platform that learns employee workflows, builds sandboxed tools, and gates consequential actions via desktop or /phone approvals.",
+    pitch: "Personal work agents for employees, written in Rust and React.",
     img: "/assets/projects/captures/ergon-v0400-light.png",
     darkImg: "/assets/projects/captures/ergon-v0400-dark.png",
     alt: "Ergon workspace in the browser.",
@@ -199,7 +198,7 @@ export const liveDemos: LiveDemo[] = [
     key: "Fleet",
     tag: "02",
     title: "Fleet",
-    blurb: "Interactive browser simulation of Fleet's cross-harness multi-agent swarm board, triage inbox, and git worktree view.",
+    blurb: "Browser simulation of Fleet's agent board and triage inbox.",
     url: "/demos/fleet/",
     img: "/assets/projects/captures/fleet-v1310-light.png",
     darkImg: "/assets/projects/captures/fleet-v1310-dark.png",
