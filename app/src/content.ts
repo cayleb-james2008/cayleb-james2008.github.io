@@ -2,7 +2,7 @@
 
 export const identity = {
   name: "Cayleb Alvarez-James",
-  role: "Building single-binary Rust developer tools, trading research systems, and multi-agent infrastructure.",
+  role: "Building tools that make AI simple and autonomous, so anyone can get the most out of it.",
   location: "Middletown, Connecticut, USA",
   email: "caylebalvarezjames@gmail.com",
   links: [
@@ -23,7 +23,7 @@ export const qa: QA[] = [
   {
     q: "Focus",
     a: [
-      "I build local-first developer tools and agent infrastructure in Rust and TypeScript: Open-Ro, OpenBell, Fleet, and Ergon.",
+      "Local-first developer tools and agent infrastructure in Rust and TypeScript: Open-Ro, OpenBell, Fleet, and Ergon.",
     ],
   },
   {
