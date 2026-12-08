@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- No icon, no mark: the identity is the typographic wordmark. A transparent data-URI icon stops the browser's
+         default /favicon.ico request without adding a mark. (Carried from the live page.) -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" />
+    <meta
+      name="description"
+      content="Fleet, Ergon, Open-Ro and OpenBell: four shipped products, with real captures from every release."
+    />
+    <link rel="canonical" href="https://cayleb-james2008.github.io/work/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cayleb Alvarez-James" />
+    <meta property="og:title" content="Work · Cayleb Alvarez-James" />
+    <meta property="og:description" content="Fleet, Ergon, Open-Ro and OpenBell: four shipped products, with real captures from every release." />
+    <meta property="og:url" content="https://cayleb-james2008.github.io/work/" />
+    <meta property="og:image" content="https://cayleb-james2008.github.io/assets/og/card.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f4ee" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141413" />
+    <title>Work · Cayleb Alvarez-James</title>
+    <script>
+      // Set the theme before first paint: light by default; dark follows the system scheme until the person chooses,
+      // and the choice is kept in localStorage, key "theme" (chrome/theme.tsx and the demo apps read it); the Mocha option also sets key "palette".
+      try {
+        var t = null;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+        var pal = null;
+        try { pal = localStorage.getItem("palette"); } catch (e) {}
+        if (t === "dark" && pal === "mocha") document.documentElement.setAttribute("data-palette", "mocha");
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="/assets/index-C7bIDtv2.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BlChB7Ez.css">
+  </head>
+  <body>
+    <div id="root" data-page="work"></div>
+  </body>
+</html>
