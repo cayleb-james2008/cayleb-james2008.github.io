@@ -1,140 +1,176 @@
-// Site content and metadata for cayleb-james2008.github.io.
+// Site content and metadata for cayleb-james2008.github.io. Every visible string lives here.
+import type { ProjectKey } from "@/releases";
 
 export const identity = {
   name: "Cayleb Alvarez-James",
-  role: "Building simple, autonomous AI tools.",
+  headline: "I orchestrate AI agents.",
+  lead: "Websites, ads, IT admin and custom software for small businesses, delivered by one person with AI.",
+  description: "Cayleb Alvarez-James orchestrates AI agents to build and run everything digital for small businesses: websites, ads, IT administration and custom software.",
   location: "Middletown, Connecticut, USA",
   email: "caylebalvarezjames@gmail.com",
-  links: [
-    { label: "github.com/cayleb-james2008", href: "https://github.com/cayleb-james2008" },
-    { label: "cayleb-james2008.github.io", href: "https://cayleb-james2008.github.io/" },
-  ],
+  github: { label: "github.com/cayleb-james2008", href: "https://github.com/cayleb-james2008" },
+  services: { label: "Services and pricing", href: "https://cayleb-james.pages.dev/" },
 };
 
 export const PDF = {
   href: "/Cayleb-Alvarez-James-Resume.pdf",
   name: "Cayleb-Alvarez-James-Resume.pdf",
-  size: "PDF",
-  note: "this page as a PDF",
 };
 
-export type QA = { q: string; a: string[]; link?: { label: string; href: string } };
-export const qa: QA[] = [
+/** The pages of the site. `match` is the path prefix that marks the page as current. */
+export const NAV = [
+  { label: "Work", href: "/work/", match: "/work/" },
+  { label: "Apps", href: "/apps/", match: "/apps/" },
+  { label: "Résumé", href: "/resume/", match: "/resume/" },
+] as const;
+
+/** Logo files in /assets/logos. `invert` marks the ones drawn in black that need to flip on a dark page. */
+export type LogoName =
+  | "google-ads" | "meta" | "google-workspace" | "microsoft" | "claude" | "github" | "cloudflare"
+  | "rust" | "typescript" | "react" | "tauri" | "sqlite" | "python" | "git" | "linux" | "javascript" | "html5" | "roblox";
+export const LOGOS: Record<LogoName, { label: string; w: number; h: number; invert?: boolean }> = {
+  "google-ads": { label: "Google Ads", w: 256, h: 230 },
+  meta: { label: "Meta", w: 256, h: 171 },
+  "google-workspace": { label: "Google Workspace", w: 512, h: 66 },
+  microsoft: { label: "Microsoft 365", w: 256, h: 256 },
+  claude: { label: "Claude", w: 256, h: 257 },
+  github: { label: "GitHub", w: 256, h: 250, invert: true },
+  cloudflare: { label: "Cloudflare", w: 256, h: 117 },
+  rust: { label: "Rust", w: 256, h: 256, invert: true },
+  typescript: { label: "TypeScript", w: 256, h: 256 },
+  react: { label: "React", w: 256, h: 228 },
+  tauri: { label: "Tauri", w: 256, h: 289 },
+  sqlite: { label: "SQLite", w: 512, h: 228 },
+  python: { label: "Python", w: 256, h: 255 },
+  git: { label: "Git", w: 256, h: 256 },
+  linux: { label: "Linux", w: 256, h: 295 },
+  javascript: { label: "JavaScript", w: 256, h: 256 },
+  html5: { label: "HTML and CSS", w: 256, h: 361 },
+  roblox: { label: "Roblox", w: 24, h: 24, invert: true },
+};
+
+/** The platform band. Logos only. */
+export const bandLogos: LogoName[] = [
+  "google-ads", "meta", "google-workspace", "microsoft", "claude", "github", "cloudflare",
+  "rust", "typescript", "react", "tauri", "sqlite", "python", "git", "linux",
+];
+
+/** What one orchestrator covers. */
+export const deliver: { title: string; text: string; logos: LogoName[] }[] = [
   {
-    q: "Focus",
-    a: [
-      "Local-first developer tools and agent infrastructure in Rust and TypeScript: Open-Ro, OpenBell, Fleet, and Ergon.",
-    ],
+    title: "Websites",
+    text: "Custom sites designed from your real brand material, never a template, and kept current by agents that make the changes you ask for.",
+    logos: ["cloudflare", "html5", "typescript"],
   },
   {
-    q: "Verification and reliability",
-    a: [
-      "Automated test suites, isolated workspaces, and replay checks gate every change before release.",
-    ],
+    title: "Ads",
+    text: "Google Ads campaigns built, launched and reported on, with Meta running alongside.",
+    logos: ["google-ads", "meta"],
   },
   {
-    q: "Multi-agent workflow design",
-    a: [
-      "Complex engineering work splits across specialized agents in isolated git worktrees coordinated over a shared message board, with separate verification before changes land.",
-    ],
+    title: "IT administration",
+    text: "Remote accounts, licences, password resets and security reports for Google Workspace and Microsoft 365.",
+    logos: ["google-workspace", "microsoft"],
   },
   {
-    q: "Current projects",
-    a: [
-      "Open-Ro (Roblox Studio IDE), OpenBell (Kalshi v2 research and execution terminal), Fleet (multi-agent control center), and Ergon (self-hosted personal workforce agent platform).",
-    ],
-    link: { label: "Browse all projects", href: "/projects/" },
-  },
-  {
-    q: "Research interests",
-    a: [
-      "Self-improving agent loops that replay candidate changes against recorded cases before promotion, and weight-space model editing where a larger model adapts a smaller model's weights for a task.",
-    ],
+    title: "Custom software",
+    text: "Tools and agent systems taken from first prototype to shipped release. Fleet, Ergon, Open-Ro and OpenBell are mine.",
+    logos: ["rust", "react", "tauri", "claude"],
   },
 ];
 
-export const experience = [
+/** How the agents are run. */
+export const method: { title: string; text: string }[] = [
+  {
+    title: "Nothing ships unchecked",
+    text: "Automated test suites, isolated workspaces and replay checks gate every change before release.",
+  },
+  {
+    title: "Specialists in parallel",
+    text: "Complex work splits across specialized agents in isolated git worktrees, coordinated over a shared message board, with separate verification before changes land.",
+  },
+  {
+    title: "Loops that improve themselves",
+    text: "Self-improving agent loops replay candidate changes against recorded cases before promotion.",
+  },
+];
+
+export type Experience = {
+  date: string;
+  org: string;
+  bullets: string[];
+};
+export const experience: Experience[] = [
   {
     date: "Oct 2025 to Present",
     org: "Independent",
     bullets: [
-      "Building Open-Ro, OpenBell, Fleet, and Ergon in Rust and TypeScript.",
-          ],
+      "Orchestrating AI agents to build and run websites, ads, IT administration and custom software for small businesses.",
+      "Building Open-Ro, OpenBell, Fleet and Ergon in Rust and TypeScript.",
+    ],
   },
   {
     date: "Sep 2026 to Present",
-    org: "Furniture Installer · a Connecticut furniture company",
+    org: "Furniture Installer, a Connecticut furniture company",
     bullets: [
       "Furniture installation work, full-time.",
+      "Asked to make a 57-page booth installation manual readable. Rebuilt it with Claude as a 25-page step-by-step guide, then turned the method into a reusable skill.",
     ],
   },
 ];
 
-export type Project = {
-  name: string;
-  kind: string;
-  stack: string;
-  repo?: string;
-  repoPrivate?: boolean;
-  figure?: string;
-  status: string;
-  steps: { title: string; sub: string }[];
-  stepsLead: string;
-  lead: string;
-  capture?: Capture;
-  chart?: Chart;
-  bullets: string[];
-  demo?: string;
+export const boothExample = {
+  title: "A 57-page manual, rebuilt as a 25-page guide",
+  text: "The installation manual for a booth was all drawings and part codes, with no written steps. I rebuilt it with Claude as a step-by-step guide that lists the bolts and tools first, says what to do in plain words, warns about what the drawings leave out and ends each step with a checkpoint. The method is now a reusable skill.",
+  before: {
+    src: "/assets/examples/booth-before.png",
+    alt: "Two pages of the original manual: line drawings, part codes and a hex key icon, with no written instructions.",
+    caption: "Before: manual pages 17 and 18",
+    width: 1624,
+    height: 1074,
+  },
+  after: {
+    src: "/assets/examples/booth-after.png",
+    alt: "Step 9 of the new guide: bolts and tools listed, two written actions, a warning about what the manual does not show, a checkpoint, and the drawings.",
+    caption: "After: step 9 of the guide",
+    width: 1614,
+    height: 946,
+  },
+  credit: "Original drawings are from the manufacturer's manual.",
+  link: { label: "The skill on GitHub", href: "https://github.com/cayleb-james2008/cayleb-james2008/tree/main/skills" },
 };
-export type Capture = { src: string; alt: string; label: string; spec: string };
-export type Chart = { rows: { name: string; value: number; display: string }[]; caption: string; label: string; sqrt?: boolean };
-export const captureTitle = "Open the full-resolution capture";
-export const openDemoLabel = "open the live demo ↓";
-export const chartHead = { left: "stated numbers", right: "from the resume" };
-export const stepsHead = { left: "how it works", right: "from the resume description" };
 
-export const projects: Project[] = [];
-
-export type ProductPage = { name: string; href: string; pitch?: string; img?: string; darkImg?: string; alt?: string };
-export const productPageLink = "open ↗";
-export const productPages: ProductPage[] = [
+export const skills: { group: string; items: { name: string; logo?: LogoName }[] }[] = [
   {
-    name: "Open-Ro",
-    href: "/projects/openro.html",
-    pitch: "AI IDE for Roblox Studio, written in Rust and React, with Luau diffs, snapshot rollback, and live Studio sync.",
-    img: "/assets/projects/captures/openro-v1300-light.png",
-    darkImg: "/assets/projects/captures/openro-v1300-dark.png",
-    alt: "Open-Ro workspace showing Explorer, Studio thread, and Luau code workbench.",
+    group: "Languages",
+    items: [
+      { name: "Python", logo: "python" },
+      { name: "TypeScript", logo: "typescript" },
+      { name: "JavaScript", logo: "javascript" },
+      { name: "Rust", logo: "rust" },
+      { name: "Luau", logo: "roblox" },
+      { name: "HTML/CSS", logo: "html5" },
+    ],
   },
   {
-    name: "OpenBell",
-    href: "/projects/openbell.html",
-    pitch: "Trading research and Kalshi v2 terminal in Rust, with risk limits and a kill switch.",
-    img: "/assets/projects/captures/openbell-v0360-light.png",
-    darkImg: "/assets/projects/captures/openbell-v0360-dark.png",
-    alt: "OpenBell research workbench showing live market tape, risk rails, and shadow runner.",
+    group: "Tools",
+    items: [
+      { name: "React", logo: "react" },
+      { name: "Tauri", logo: "tauri" },
+      { name: "SQLite", logo: "sqlite" },
+      { name: "Git/GitHub", logo: "github" },
+      { name: "Linux", logo: "linux" },
+    ],
   },
   {
-    name: "Fleet",
-    href: "/projects/fleet.html",
-    pitch: "Control center for multi-agent work across Antigravity, OpenCode, Claude Code, and Hermes.",
-    img: "/assets/projects/captures/fleet-v1310-light.png",
-    darkImg: "/assets/projects/captures/fleet-v1310-dark.png",
-    alt: "Fleet sidebar showing triage inbox, gate readiness, and swarm worktree controls.",
+    group: "Platforms",
+    items: [
+      { name: "Google Ads", logo: "google-ads" },
+      { name: "Meta", logo: "meta" },
+      { name: "Google Workspace", logo: "google-workspace" },
+      { name: "Microsoft 365", logo: "microsoft" },
+    ],
   },
-  {
-    name: "Ergon",
-    href: "/projects/ergon.html",
-    pitch: "Personal work agents for employees, written in Rust and React.",
-    img: "/assets/projects/captures/ergon-v0400-light.png",
-    darkImg: "/assets/projects/captures/ergon-v0400-dark.png",
-    alt: "Ergon workspace in the browser.",
-  },
-];
-
-export const skills = [
-  { group: "Languages", items: ["Python", "TypeScript", "JavaScript", "Rust", "Luau", "HTML/CSS"] },
-  { group: "Tools", items: ["React", "Tauri", "SQLite", "Git/GitHub", "Linux"] },
 ];
 
 export const additional = [
@@ -146,90 +182,112 @@ export const additional = [
 export const education = {
   school: "Portland High School, Portland, Connecticut",
   date: "Graduated 2026",
-  detail:
-    "Coursework: Cybersecurity; AP Computer Science. Leadership: Wrestling Team Captain, Portland Highlanders, two years.",
+  detail: "Coursework: Cybersecurity; AP Computer Science. Leadership: Wrestling Team Captain, Portland Highlanders, two years.",
 };
 
-export const colophon = {
-  line: "Press Cmd+K to jump around.",
-};
-
-export type LiveDemo = {
-  key: string;
-  tag: string;
-  title: string;
-  blurb: string;
-  url: string;
-  img: string;
-  darkImg?: string;
-  page: string;
+export type Project = {
+  key: ProjectKey;
+  name: string;
+  pitch: string;
+  detail: string[];
+  stack: string[];
+  alt: string;
+  demo?: string;
   repo: string;
-  storagePrefix?: string;
-  action: string;
-  provenance: { label: string; text: string }[];
+  page: string;
 };
-
-export const demoWords = {
-  count: "in your browser",
-  running: "running",
-  idle: "open",
-  eyebrow: "runs in your browser",
-  tryIt: "",
-  provenance: "",
-  noCalls: "",
-};
-
-export const liveDemos: LiveDemo[] = [
+export const projects: Project[] = [
   {
-    key: "OpenRO",
-    tag: "01",
-    title: "Open-Ro",
-    blurb: "Browser workspace preview of Open-Ro's Studio explorer, Luau diffs, and local place engine.",
-    url: "/demos/open-ro/",
-    img: "/assets/projects/captures/openro-v1300-light.png",
-    darkImg: "/assets/projects/captures/openro-v1300-dark.png",
-    page: "/projects/openro.html",
-    repo: "https://github.com/cayleb-james2008/open-ro",
-    storagePrefix: "openro",
-    action: "",
-    provenance: [],
-  },
-  {
-    key: "Fleet",
-    tag: "02",
-    title: "Fleet",
-    blurb: "Browser simulation of Fleet's agent board and triage inbox.",
-    url: "/demos/fleet/",
-    img: "/assets/projects/captures/fleet-v1310-light.png",
-    darkImg: "/assets/projects/captures/fleet-v1310-dark.png",
-    page: "/projects/fleet.html",
+    key: "fleet",
+    name: "Fleet",
+    pitch: "Cross-harness multi-agent swarm and recursive self-improvement orchestration plugin with live board telemetry, gate tracking, forensic traces and git worktree diffs.",
+    detail: [
+      "Fleet is the control center for multi-agent work across Antigravity, OpenCode, Claude Code and Hermes.",
+      "Every agent works in its own git worktree, a triage inbox shows what needs a person, and gates track what is ready to land.",
+    ],
+    stack: ["Rust", "TypeScript", "React"],
+    alt: "Fleet sidebar showing triage inbox, gate readiness and swarm worktree controls.",
+    demo: "/demos/fleet/",
     repo: "https://github.com/cayleb-james2008/fleet",
-    storagePrefix: "fleet",
-    action: "",
-    provenance: [],
+    page: "/projects/fleet.html",
   },
   {
-    key: "Ergon",
-    tag: "03",
-    title: "Ergon",
-    blurb: "Typed browser preview of Ergon's workspace, approvals, and workflow tools (no voice, no backend).",
-    url: "/demos/ergon/",
-    img: "/assets/projects/captures/ergon-v0400-light.png",
-    darkImg: "/assets/projects/captures/ergon-v0400-dark.png",
-    page: "/projects/ergon.html",
+    key: "ergon",
+    name: "Ergon",
+    pitch: "Self-hosted Rust and React personal workforce agent platform that learns employee workflows, builds sandboxed tools and gates consequential actions behind desktop or phone approvals.",
+    detail: [
+      "Ergon learns each employee's workflow and existing tools, then turns them into sandbox-tested tools that any agent on the platform can reuse.",
+      "Non-technical staff describe tasks in plain English while consequential actions (deletions, outbound messages, new tool installs) wait for an approval tap on desktop or /phone.",
+      "Ergon compiles to a single Rust binary with an embedded React UI and is in active development.",
+    ],
+    stack: ["Rust", "React", "SQLite"],
+    alt: "Ergon workspace in the browser.",
+    demo: "/demos/ergon/",
     repo: "https://github.com/cayleb-james2008/ergon",
-    storagePrefix: "ergon",
-    action: "",
-    provenance: [],
+    page: "/projects/ergon.html",
+  },
+  {
+    key: "openro",
+    name: "Open-Ro",
+    pitch: "Single-binary Rust and React IDE for Roblox Studio with Luau typechecking, unified diffs, snapshot rollback, live Studio sync and a headless Lune runtime sandbox.",
+    detail: [
+      "Open-Ro is an AI IDE for Roblox Studio, written in Rust and React, with Luau diffs, snapshot rollback and live Studio sync.",
+    ],
+    stack: ["Rust", "React", "Luau"],
+    alt: "Open-Ro workspace showing Explorer, Studio thread and Luau code workbench.",
+    demo: "/demos/open-ro/",
+    repo: "https://github.com/cayleb-james2008/open-ro",
+    page: "/projects/openro.html",
+  },
+  {
+    key: "openbell",
+    name: "OpenBell",
+    pitch: "Single-binary Rust trading research and Kalshi v2 terminal with L2 orderbook analysis, walk-forward screening, a shadow runner and fail-closed risk rails.",
+    detail: [
+      "OpenBell is a trading research workbench and Kalshi v2 terminal in Rust, with risk limits and a kill switch.",
+    ],
+    stack: ["Rust", "TypeScript"],
+    alt: "OpenBell research workbench showing live market tape, risk rails and shadow runner.",
+    repo: "https://github.com/cayleb-james2008/openbell",
+    page: "/projects/openbell.html",
   },
 ];
 
-export const NAV = [
-  { id: "summary", label: "about", via: "1" },
-  { id: "experience", label: "experience", via: "5" },
-  { id: "projects", label: "projects", via: "3" },
-  { id: "live-demos", label: "demos", via: "4" },
-  { id: "skills", label: "skills", via: "6" },
-  { id: "additional", label: "additional", via: "6" },
-  { id: "education", label: "education", via: "6" },
-] as const;
+export type LiveDemo = {
+  key: string;
+  title: string;
+  blurb: string;
+  url: string;
+  page: string;
+  repo: string;
+  storagePrefix?: string;
+};
+export const liveDemos: LiveDemo[] = [
+  {
+    key: "Fleet",
+    title: "Fleet",
+    blurb: "The agent board and triage inbox, running in your browser.",
+    url: "/demos/fleet/",
+    page: "/projects/fleet.html",
+    repo: "https://github.com/cayleb-james2008/fleet",
+    storagePrefix: "fleet",
+  },
+  {
+    key: "Ergon",
+    title: "Ergon",
+    blurb: "The workspace, approvals and workflow tools, running in your browser.",
+    url: "/demos/ergon/",
+    page: "/projects/ergon.html",
+    repo: "https://github.com/cayleb-james2008/ergon",
+    storagePrefix: "ergon",
+  },
+  {
+    key: "OpenRO",
+    title: "Open-Ro",
+    blurb: "The Studio explorer, Luau diffs and local place engine, running in your browser.",
+    url: "/demos/open-ro/",
+    page: "/projects/openro.html",
+    repo: "https://github.com/cayleb-james2008/open-ro",
+    storagePrefix: "openro",
+  },
+];

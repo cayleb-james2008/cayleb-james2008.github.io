@@ -2,70 +2,65 @@
  * Light is the default. Dark is selected by [data-theme="dark"], or by system preference.
  */
 
-/* ---------- 1. Light theme (default) ---------- */
+/* ---------- 1. Light theme (default): the owner palette, warm paper with one clay accent ---------- */
+/* Layout concept: a single desk of real work. Every claim on the page is carried by a real capture, a real before beside its after, or a real
+ * logo, set in a serif voice on warm paper. The role names of the house tokens are unchanged (--blue is THE ACCENT, here clay), so the parts keep working. */
 :root {
   color-scheme: light;
 
-  /* Surfaces: three-tone stack */
-  --canvas: #f0f2f5;     /* page behind the shell. MEASURED */
-  --board: #f5f7fa;      /* board / selected row / hover tint. MEASURED */
-  --surface: #ffffff;    /* cards, shell, chrome. MEASURED */
-  --hairline: #e3e7eb;   /* 1px lines. MEASURED (readers sampled #e2e7ed, #e7eaed, #eceff5; one picked) */
-  --track: #eceff5;      /* segmented track, count chip, neutral disc. MEASURED */
-  --raised: #ffffff;     /* active segment pill, raised on the track. MEASURED (white raised pill on a grey track) */
+  --canvas: #f5f4ee;
+  --board: #eeede5;
+  --surface: #fdfcfa;
+  --hairline: #dcdacd;
+  --track: #ebe9df;
+  --raised: #fefefc;
 
-  /* Text roles */
-  --ink: #13151a;        /* primary text. MEASURED (never #000) */
-  --ink-2: #616a81;      /* secondary text. MEASURED #697289, darkened for 4.5 to 1 on --track */
-  --ink-3: #6c717f;      /* placeholder, section label. DERIVED, CHANGED FROM THE KIT'S MEASURED GREY (owner to confirm, reconcile.md item 13): the kit's #858c9d measured 3.37:1 on white and 3.14 on --board, under the 4.5 the small-text gate asks for (gates.md section 3). Darkened in proportion to #6c717f, the lightest step that reaches 4.5 on --board: 4.54 there, 4.88 on white. Use for placeholder and labels only */
-  --icon: #828a9d;       /* icon stroke. MEASURED */
-  --disabled: #c3c7ce;   /* disabled. MEASURED */
+  --ink: #141413;
+  --ink-2: #4d4c47;
+  --ink-3: #66655e;
+  --icon: #7d7c75;
+  --disabled: #b0aea5;
 
-  /* Accent: the only solid colour on a screen */
-  --blue: #1562fc;       /* MEASURED (samples #1461fc to #1b64fa) */
-  --blue-fg: #ffffff;    /* text on blue. DERIVED */
-  --blue-hover: #0f52d6; /* one step darker for hover/press. ESTIMATED (SPEC: hover not shown) */
-  --blue-soft: #e8f0ff;  /* selected-row tint, 8% blue on white. DERIVED */
-  --ink-button: #14161b; /* near-black button. MEASURED (#14161b to #20242b; disagreement noted in SPEC) */
-  --ink-button-fg: #ffffff; /* DERIVED */
+  --blue: #d97757;        /* ACCENT (clay): the one primary key, the current selection, the focus ring */
+  --blue-fg: #141413;     /* text on the accent: 5.9 to 1 */
+  --blue-hover: #cc6a49;
+  --blue-soft: #f6e3d9;
+  --blue-ink: #9c4326;    /* accent-coloured TEXT on light: 5.6 to 1 */
+  --ink-button: #141413;
+  --ink-button-fg: #faf9f5;
 
-  /* Status dots (8px) */
-  --dot-green: #4dc296;  /* MEASURED */
-  --dot-blue: var(--blue); /* MEASURED (= accent) */
-  --dot-red: #bd411d;    /* red-orange. MEASURED */
-  --dot-clay: #c58e76;   /* MEASURED */
-  --dot-amber: #f5a524;  /* away / waiting. ESTIMATED */
-  --dot-online: #31b88a; /* avatar online. MEASURED */
-  --unread: #d13143;     /* unread / notification dot, error. MEASURED */
+  --dot-green: #788c5d;
+  --dot-blue: #6a9bcc;
+  --dot-red: #c4483a;
+  --dot-clay: #d97757;
+  --dot-amber: #c99a3e;
+  --dot-online: #788c5d;
+  --unread: #c4483a;
 
-  /* Tag pills: fill + same-hue text, no border */
-  --tag-plan-bg: #faf4df;    --tag-plan-fg: #bd411d;    /* Planning, Sales. MEASURED */
-  --tag-ops-bg: #dcf3f5;     --tag-ops-fg: #1a56d6;    /* Operations. MEASURED #1a6cf2, darkened for 4.5 to 1 */
-  --tag-design-bg: #f5e6f8;  --tag-design-fg: #bb2b74;  /* Design. MEASURED */
-  --tag-research-bg: #f1e9fb; --tag-research-fg: #6e1ed8; /* UI/UX, Research: fg MEASURED, fill DERIVED (SPEC gives the Design fill #f5e6f8 for both) */
-  --tag-mint-bg: #dcf3ee;    --tag-mint-fg: #087565;    /* App, Marketing: fg MEASURED #097c6d then darkened for 4.5 to 1, fill ESTIMATED (SPEC: "mint-ish") */
-  --tag-dev-bg: #efddde;     --tag-dev-fg: #84255e;     /* Development. MEASURED */
-  --tag-neutral-bg: #eceff5; --tag-neutral-fg: #333642; /* CRM, Feedback. MEASURED */
-  --tag-sky-bg: #e3eefe;     --tag-sky-fg: #1a56d6;     /* Social media: light blue on blue. ESTIMATED (SPEC: "E"), fg darkened for 4.5 to 1 */
+  --tag-plan-bg: #f6e3d9;    --tag-plan-fg: #9c4326;
+  --tag-ops-bg: #e4edf6;     --tag-ops-fg: #2d5f8f;
+  --tag-design-bg: #f5e3e3;  --tag-design-fg: #9a3a3a;
+  --tag-research-bg: #ece6f3; --tag-research-fg: #5b3f86;
+  --tag-mint-bg: #e3ebdb;    --tag-mint-fg: #4f6038;
+  --tag-dev-bg: #f0e8d2;     --tag-dev-fg: #7a5a14;
+  --tag-neutral-bg: #ebe9df; --tag-neutral-fg: #3d3c38;
+  --tag-sky-bg: #e4edf6;     --tag-sky-fg: #2d5f8f;
 
-  /* Status pills */
-  --pill-active-bg: #dcf7e9;   --pill-active-fg: #087d58;   /* Active, New. MEASURED */
-  --pill-pro-bg: #f8e2ef;      --pill-pro-fg: #903632;      /* Pro. MEASURED */
-  --pill-inactive-bg: #ecedef; --pill-inactive-fg: #454751; /* Inactive. MEASURED */
-  --pill-warn-bg: #fdf0d3;     --pill-warn-fg: #8a5a00;     /* Waiting. DERIVED (amber dot, readable text) */
+  --pill-active-bg: #e3ebdb;   --pill-active-fg: #4f6038;
+  --pill-pro-bg: #f6e3d9;      --pill-pro-fg: #9c4326;
+  --pill-inactive-bg: #ebe9df; --pill-inactive-fg: #4d4c47;
+  --pill-warn-bg: #f0e8d2;     --pill-warn-fg: #7a5a14;
 
-  /* Initial avatars: fill + text. MEASURED */
-  --av-rose-bg: #f7dada;  --av-rose-fg: #903632;
-  --av-violet-bg: #e4e2fb; --av-violet-fg: #5520b8;
-  --av-sky-bg: #cfedf8;   --av-sky-fg: #1a56d6;
-  --av-grey-bg: #e2e7ed;  --av-grey-fg: #454751;
+  --av-rose-bg: #f5e3e3;  --av-rose-fg: #9a3a3a;
+  --av-violet-bg: #ece6f3; --av-violet-fg: #5b3f86;
+  --av-sky-bg: #e4edf6;   --av-sky-fg: #2d5f8f;
+  --av-grey-bg: #ebe9df;  --av-grey-fg: #3d3c38;
 
-  /* Shadows. Diffuse ones only on floating things. */
-  --elev-shell: 0 40px 100px rgba(16, 24, 40, 0.1);  /* ESTIMATED */
-  --elev-card: 0 1px 2px rgba(16, 24, 40, 0.04);      /* ESTIMATED */
-  --elev-raised: 0 1px 2px rgba(16, 24, 40, 0.08);    /* raised segment / secondary button. ESTIMATED */
-  --elev-lift: 0 9px 24px rgba(16, 24, 40, 0.12);     /* dragged card, menus. ESTIMATED */
-  --elev-primary: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(21, 98, 252, 0.35); /* blue button: inner top highlight, blue-tinted shadow. ESTIMATED */
+  --elev-shell: 0 40px 100px rgba(20, 20, 19, 0.10);
+  --elev-card: 0 1px 2px rgba(20, 20, 19, 0.05);
+  --elev-raised: 0 1px 2px rgba(20, 20, 19, 0.08);
+  --elev-lift: 0 10px 28px rgba(20, 20, 19, 0.12);
+  --elev-primary: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(20, 20, 19, 0.25);
 
   /* Names the shadcn-style libraries read (COSS UI, Kibo UI, Cult UI) */
   --background: var(--surface);
@@ -83,13 +78,13 @@
   --accent: var(--board);
   --accent-foreground: var(--ink);
   --destructive: var(--unread);
-  --destructive-foreground: #b4232f; /* readable red text on a pale red wash. DERIVED */
+  --destructive-foreground: #9a2f24;
   --border: var(--hairline);
   --input: var(--hairline);
   --ring: var(--blue);
-  --info: var(--blue);          --info-foreground: #1a56d6;     /* DERIVED from accent */
-  --success: var(--dot-online); --success-foreground: #067a54;  /* text on the COSS success badge. DERIVED, CHANGED 2026-11-10 from the Active pill text #087d58 (MEASURED), which is 4.49:1 on the badge fill (success at 8% over white) and failed the render check's contrast sweep; #067a54 is 4.68:1 */
-  --warning: var(--dot-amber);  --warning-foreground: #8a5a00;  /* DERIVED */
+  --info: var(--blue);          --info-foreground: var(--blue-ink);
+  --success: var(--dot-online); --success-foreground: #4f6038;
+  --warning: var(--dot-amber);  --warning-foreground: #7a5a14;
   --sidebar: var(--surface);
   --sidebar-foreground: var(--ink);
   --sidebar-primary: var(--blue);
@@ -100,115 +95,109 @@
   --sidebar-ring: var(--blue);
 }
 
-/* ---------- 2. Dark theme: DERIVED column of square-ui-spec.md (no dark Square screen was seen) ---------- */
+/* ---------- 2. Dark theme: the owner palette, warm near-black ---------- */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --canvas: #0e1013;      /* DERIVED (SPEC dark column) */
-  --board: #12151a;       /* DERIVED (SPEC dark column) */
-  --surface: #181b21;     /* DERIVED (SPEC dark column) */
-  --hairline: #272b34;    /* DERIVED (SPEC dark column). Hairlines carry separation instead of shadows. */
-  --track: #20242c;       /* DERIVED (SPEC dark column) */
-  --raised: #2d323c;      /* DERIVED: the active pill must be LIGHTER than the track in dark, as white is on light */
-  --ink: #eceef2;         /* DERIVED (SPEC dark column) */
-  --ink-2: #9aa1b2;       /* DERIVED (SPEC dark column) */
-  --ink-3: #80889a;       /* DERIVED: one step lighter than the icon grey #7c8496 so the placeholder keeps 4.5:1 on the search field, which is --surface under a 32% lighter fill (#1d2027), not on #181b21 alone */
-  --icon: #7c8496;        /* DERIVED (SPEC dark column) */
-  --disabled: #4a505c;    /* DERIVED */
-  --blue: #4a86ff;        /* DERIVED (SPEC dark column) */
-  --blue-fg: #0b1220;     /* DERIVED: dark text on the lighter dark-mode blue */
-  --blue-hover: #6b9bff;  /* DERIVED */
-  --blue-soft: rgba(74, 134, 255, 0.14); /* DERIVED */
-  --ink-button: #eceef2;  /* DERIVED: the near-black button inverts to a light one */
-  --ink-button-fg: #14161b; /* DERIVED */
+  --canvas: #141413;
+  --board: #1c1c1a;
+  --surface: #1f1e1c;
+  --hairline: #33322f;
+  --track: #262523;
+  --raised: #2a2926;
+  --ink: #faf9f5;
+  --ink-2: #c8c7bd;
+  --ink-3: #9d9c92;
+  --icon: #8c8b82;
+  --disabled: #5b5a55;
+  --blue: #d97757;
+  --blue-fg: #141413;
+  --blue-hover: #e08a6d;
+  --blue-soft: #3a2a22;
+  --blue-ink: #e6a387;
+  --ink-button: #faf9f5;
+  --ink-button-fg: #141413;
 
-  --dot-green: #4dc296;   /* MEASURED value kept: reads on dark */
-  --dot-red: #e0603a;     /* DERIVED: lifted for dark */
-  --dot-clay: #c58e76;    /* MEASURED value kept */
-  --dot-amber: #f5a524;   /* ESTIMATED value kept */
-  --dot-online: #31b88a;  /* MEASURED value kept */
-  --unread: #ef5a6b;      /* DERIVED: lifted for dark */
+  --dot-green: #8fa86d;
+  --dot-blue: #7fb0e0;
+  --dot-red: #e0675a;
+  --dot-clay: #d97757;
+  --dot-amber: #d9a84a;
+  --dot-online: #8fa86d;
+  --unread: #e0675a;
 
-  /* Tags: hue at about 16% alpha on the surface, with lightened text (SPEC dark rule). All DERIVED. */
-  --tag-plan-bg: rgba(232, 115, 76, 0.16);    --tag-plan-fg: #f08c63;
-  --tag-ops-bg: rgba(74, 134, 255, 0.16);     --tag-ops-fg: #86adff;
-  --tag-design-bg: rgba(224, 92, 160, 0.16);  --tag-design-fg: #f08cc0;
-  --tag-research-bg: rgba(150, 100, 240, 0.16); --tag-research-fg: #b99cf7;
-  --tag-mint-bg: rgba(40, 190, 165, 0.16);    --tag-mint-fg: #55d3bb;
-  --tag-dev-bg: rgba(200, 80, 140, 0.16);     --tag-dev-fg: #e68fbd;
-  --tag-neutral-bg: rgba(255, 255, 255, 0.08); --tag-neutral-fg: #c3c8d4;
-  --tag-sky-bg: rgba(74, 134, 255, 0.16);     --tag-sky-fg: #86adff;
+  --tag-plan-bg: rgba(217, 119, 87, 0.16);    --tag-plan-fg: #e6a387;
+  --tag-ops-bg: rgba(127, 176, 224, 0.16);    --tag-ops-fg: #a8c9ec;
+  --tag-design-bg: rgba(224, 103, 90, 0.16);  --tag-design-fg: #f0988e;
+  --tag-research-bg: rgba(160, 130, 220, 0.16); --tag-research-fg: #c3adee;
+  --tag-mint-bg: rgba(143, 168, 109, 0.16);   --tag-mint-fg: #a9c188;
+  --tag-dev-bg: rgba(217, 168, 74, 0.16);     --tag-dev-fg: #e7c277;
+  --tag-neutral-bg: rgba(255, 255, 255, 0.08); --tag-neutral-fg: #c8c7bd;
+  --tag-sky-bg: rgba(127, 176, 224, 0.16);    --tag-sky-fg: #a8c9ec;
 
-  --pill-active-bg: rgba(49, 184, 138, 0.16);   --pill-active-fg: #56d8a9;
-  --pill-pro-bg: rgba(224, 92, 160, 0.16);      --pill-pro-fg: #f0959c;
-  --pill-inactive-bg: rgba(255, 255, 255, 0.08); --pill-inactive-fg: #b4b9c6;
-  --pill-warn-bg: rgba(245, 165, 36, 0.16);     --pill-warn-fg: #f5bd5a;
+  --pill-active-bg: rgba(143, 168, 109, 0.16);  --pill-active-fg: #a9c188;
+  --pill-pro-bg: rgba(217, 119, 87, 0.16);      --pill-pro-fg: #e6a387;
+  --pill-inactive-bg: rgba(255, 255, 255, 0.08); --pill-inactive-fg: #c8c7bd;
+  --pill-warn-bg: rgba(217, 168, 74, 0.16);     --pill-warn-fg: #e7c277;
 
-  --av-rose-bg: rgba(232, 110, 110, 0.2);  --av-rose-fg: #f2a3a0;
-  --av-violet-bg: rgba(130, 110, 240, 0.22); --av-violet-fg: #b9aef8;
-  --av-sky-bg: rgba(74, 170, 230, 0.2);    --av-sky-fg: #8cc9f0;
-  --av-grey-bg: rgba(255, 255, 255, 0.1);  --av-grey-fg: #c3c8d4;
+  --av-rose-bg: rgba(224, 103, 90, 0.2);  --av-rose-fg: #f0988e;
+  --av-violet-bg: rgba(160, 130, 220, 0.22); --av-violet-fg: #c3adee;
+  --av-sky-bg: rgba(127, 176, 224, 0.2);  --av-sky-fg: #a8c9ec;
+  --av-grey-bg: rgba(255, 255, 255, 0.1); --av-grey-fg: #c8c7bd;
 
-  /* Dark uses hairlines, not shadows (SPEC); lift is kept only for floating layers. */
-  --elev-shell: 0 40px 100px rgba(0, 0, 0, 0.5);
-  --elev-card: 0 0 #0000;
-  --elev-raised: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --elev-lift: 0 9px 24px rgba(0, 0, 0, 0.5);
+  --elev-shell: 0 40px 100px rgba(10, 10, 9, 0.5);
+  --elev-card: 0 1px 2px rgba(10, 10, 9, 0.4);
+  --elev-raised: 0 1px 2px rgba(10, 10, 9, 0.5);
+  --elev-lift: 0 12px 28px rgba(10, 10, 9, 0.55);
   --elev-primary: inset 0 1px 0 rgba(255, 255, 255, 0.25);
 
-  --destructive-foreground: #f2848f;
-  --info-foreground: #86adff;
-  --success-foreground: #56d8a9;
-  --warning-foreground: #f5bd5a;
+  --destructive-foreground: #f0988e;
+  --success-foreground: #a9c188;
+  --warning-foreground: #e7c277;
 }
 
-/* Same dark values when the system prefers dark and no theme attribute has been set. */
+/* ---------- 2b. Mocha: the Catppuccin Mocha palette, offered as one option next to Light and Dark ---------- */
+:root[data-theme="dark"][data-palette="mocha"] {
+  --canvas: #1e1e2e;       /* base */
+  --board: #181825;        /* mantle */
+  --surface: #24243a;
+  --hairline: #3a3b50;
+  --track: #2b2c40;
+  --raised: #313244;       /* surface0 */
+  --ink: #cdd6f4;          /* text */
+  --ink-2: #bac2de;        /* subtext1 */
+  --ink-3: #a6adc8;        /* subtext0 */
+  --icon: #9399b2;         /* overlay2 */
+  --disabled: #585b70;     /* surface2 */
+  --blue: #fab387;         /* peach: the one accent */
+  --blue-fg: #11111b;      /* crust */
+  --blue-hover: #f9c3a3;
+  --blue-soft: rgba(250, 179, 135, 0.14);
+  --blue-ink: #fab387;
+  --ink-button: #cdd6f4;
+  --ink-button-fg: #11111b;
+  --dot-green: #a6e3a1;
+  --dot-blue: #89b4fa;
+  --dot-red: #f38ba8;
+  --dot-clay: #fab387;
+  --dot-amber: #f9e2af;
+  --dot-online: #a6e3a1;
+  --unread: #f38ba8;
+  --pill-active-bg: rgba(166, 227, 161, 0.16);  --pill-active-fg: #a6e3a1;
+  --pill-pro-bg: rgba(250, 179, 135, 0.16);     --pill-pro-fg: #fab387;
+  --elev-shell: 0 40px 100px rgba(17, 17, 27, 0.6);
+  --elev-lift: 0 12px 28px rgba(17, 17, 27, 0.6);
+  --destructive-foreground: #f38ba8;
+  --success-foreground: #a6e3a1;
+  --warning-foreground: #f9e2af;
+}
+
+/* No-script fallback: the same dark values when the system prefers dark and no theme attribute was set. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --canvas: #0e1013;
-    --board: #12151a;
-    --surface: #181b21;
-    --hairline: #272b34;
-    --track: #20242c;
-    --raised: #2d323c;
-    --ink: #eceef2;
-    --ink-2: #9aa1b2;
-    --ink-3: #80889a;
-    --icon: #7c8496;
-    --disabled: #4a505c;
-    --blue: #4a86ff;
-    --blue-fg: #0b1220;
-    --blue-hover: #6b9bff;
-    --blue-soft: rgba(74, 134, 255, 0.14);
-    --ink-button: #eceef2;
-    --ink-button-fg: #14161b;
-    --dot-red: #e0603a;
-    --unread: #ef5a6b;
-    --tag-plan-bg: rgba(232, 115, 76, 0.16);    --tag-plan-fg: #f08c63;
-    --tag-ops-bg: rgba(74, 134, 255, 0.16);     --tag-ops-fg: #86adff;
-    --tag-design-bg: rgba(224, 92, 160, 0.16);  --tag-design-fg: #f08cc0;
-    --tag-research-bg: rgba(150, 100, 240, 0.16); --tag-research-fg: #b99cf7;
-    --tag-mint-bg: rgba(40, 190, 165, 0.16);    --tag-mint-fg: #55d3bb;
-    --tag-dev-bg: rgba(200, 80, 140, 0.16);     --tag-dev-fg: #e68fbd;
-    --tag-neutral-bg: rgba(255, 255, 255, 0.08); --tag-neutral-fg: #c3c8d4;
-    --tag-sky-bg: rgba(74, 134, 255, 0.16);     --tag-sky-fg: #86adff;
-    --pill-active-bg: rgba(49, 184, 138, 0.16);   --pill-active-fg: #56d8a9;
-    --pill-pro-bg: rgba(224, 92, 160, 0.16);      --pill-pro-fg: #f0959c;
-    --pill-inactive-bg: rgba(255, 255, 255, 0.08); --pill-inactive-fg: #b4b9c6;
-    --pill-warn-bg: rgba(245, 165, 36, 0.16);     --pill-warn-fg: #f5bd5a;
-    --av-rose-bg: rgba(232, 110, 110, 0.2);  --av-rose-fg: #f2a3a0;
-    --av-violet-bg: rgba(130, 110, 240, 0.22); --av-violet-fg: #b9aef8;
-    --av-sky-bg: rgba(74, 170, 230, 0.2);    --av-sky-fg: #8cc9f0;
-    --av-grey-bg: rgba(255, 255, 255, 0.1);  --av-grey-fg: #c3c8d4;
-    --elev-shell: 0 40px 100px rgba(0, 0, 0, 0.5);
-    --elev-card: 0 0 #0000;
-    --elev-raised: 0 1px 2px rgba(0, 0, 0, 0.4);
-    --elev-lift: 0 9px 24px rgba(0, 0, 0, 0.5);
-    --elev-primary: inset 0 1px 0 rgba(255, 255, 255, 0.25);
-    --destructive-foreground: #f2848f;
-    --info-foreground: #86adff;
-    --success-foreground: #56d8a9;
-    --warning-foreground: #f5bd5a;
+    --canvas: #141413; --board: #1c1c1a; --surface: #1f1e1c; --hairline: #33322f; --track: #262523; --raised: #2a2926;
+    --ink: #faf9f5; --ink-2: #c8c7bd; --ink-3: #9d9c92; --icon: #8c8b82; --blue-ink: #e6a387;
+    --blue-soft: #3a2a22; --ink-button: #faf9f5; --ink-button-fg: #141413; --unread: #e0675a;
   }
 }
 
@@ -231,7 +220,8 @@
   /* Fonts. The names --font-sans, --font-mono and --font-heading are required by COSS UI. */
   --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; /* OWNER: Geist for all text (the kit uses an Inter-style sans; the owner's font wins) */
   --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; /* OWNER: ids, model names, times, counts and every figure that must line up */
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-display);
+  --font-display: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; /* the page's voice: headings and the lead line */
 }
 
 :root {
@@ -273,6 +263,7 @@
   --color-blue-fg: var(--blue-fg);
   --color-blue-hover: var(--blue-hover);
   --color-blue-soft: var(--blue-soft);
+  --color-blue-ink: var(--blue-ink);
   --color-ink-button: var(--ink-button);
   --color-ink-button-fg: var(--ink-button-fg);
   --color-dot-green: var(--dot-green);
