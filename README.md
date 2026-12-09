@@ -1,7 +1,22 @@
 # cayleb-james2008.github.io
 
-Portfolio and interactive résumé site for Cayleb Alvarez-James: [cayleb-james2008.github.io](https://cayleb-james2008.github.io/)
+**Interactive portfolio and résumé site for Cayleb Alvarez-James, featuring working product demos.**
 
-Projects: [Open-Ro](https://github.com/cayleb-james2008/open-ro) · [OpenBell](https://github.com/cayleb-james2008/openbell) · [Fleet](https://github.com/cayleb-james2008/fleet) · [Ergon](https://github.com/cayleb-james2008/ergon)
+[live site](https://cayleb-james2008.github.io/) &nbsp;·&nbsp; [résumé](https://cayleb-james2008.github.io/resume.html) &nbsp;·&nbsp; [PDF](Cayleb-Alvarez-James-Resume.pdf)
 
-The page source lives in `app/`. Running `cd app && npm run build` rebuilds the root `index.html` and `assets/` files.
+## Featured projects
+
+| Project | What it is | Source |
+| --- | --- | --- |
+| **Open-Ro** | Local agent swarm that builds Roblox games end to end | [cayleb-james2008/open-ro](https://github.com/cayleb-james2008/open-ro) |
+| **OpenBell** | Rust trading research and Kalshi v2 terminal with kill switch | [cayleb-james2008/openbell](https://github.com/cayleb-james2008/openbell) |
+| **Fleet** | Shared harness across Antigravity, Claude Desktop, OpenCode, and Codex | [cayleb-james2008/fleet](https://github.com/cayleb-james2008/fleet) |
+| **Ergon** | One proactive AI work agent per employee in Rust + React | [cayleb-james2008/ergon](https://github.com/cayleb-james2008/ergon) |
+
+## Develop
+
+The page source lives in `app/`. Rebuild the static root `index.html` and `assets/` bundle with:
+
+```sh
+cd app && npm ci && npm run build
+```
