@@ -2,7 +2,15 @@
 
 **Interactive portfolio and résumé site for Cayleb Alvarez-James, featuring working product demos.**
 
-[live site](https://cayleb-james2008.github.io/) &nbsp;·&nbsp; [résumé](https://cayleb-james2008.github.io/resume.html) &nbsp;·&nbsp; [PDF](Cayleb-Alvarez-James-Resume.pdf)
+[live site](https://cayleb-james2008.github.io/) &nbsp;·&nbsp; [résumé](https://cayleb-james2008.github.io/resume.html) &nbsp;·&nbsp; [PDF](Cayleb-Alvarez-James-Resume.pdf) &nbsp;·&nbsp; [license](LICENSE)
+
+## Quick start
+
+Run the site locally in development mode or rebuild the static output (`index.html` and `assets/`):
+
+```sh
+cd app && npm ci && npm run build
+```
 
 ## Featured projects
 
