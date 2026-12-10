@@ -28,7 +28,7 @@ export function Masthead() {
         <ul className="mt-4 flex flex-wrap items-center gap-x-4 text-sm text-ink-2">
           <li className="flex min-h-11 items-center font-mono text-xs text-ink-2 sm:min-h-7">{identity.location}</li>
           <li className="flex min-h-7 items-center gap-1.5">
-            <a className={`${tapTarget} font-mono text-xs text-ink-2 underline-offset-4 hover:text-ink hover:underline active:text-blue`} href={`mailto:${identity.email}`}>
+            <a className={`${tapTarget} rounded-[4px] font-mono text-xs text-ink-2 underline-offset-4 outline-none hover:text-ink hover:underline active:text-blue focus-visible:ring-2 focus-visible:ring-blue`} href={`mailto:${identity.email}`}>
               {identity.email}
             </a>
             <CopyButton
@@ -41,7 +41,7 @@ export function Masthead() {
           </li>
           {identity.links.map((l) => (
             <li key={l.href} className="flex min-h-7 items-center">
-              <a className={`${tapTarget} font-mono text-xs text-ink-2 underline-offset-4 hover:text-ink hover:underline active:text-blue`} href={l.href} target="_blank" rel="noreferrer noopener">
+              <a className={`${tapTarget} rounded-[4px] font-mono text-xs text-ink-2 underline-offset-4 outline-none hover:text-ink hover:underline active:text-blue focus-visible:ring-2 focus-visible:ring-blue`} href={l.href} target="_blank" rel="noreferrer noopener">
                 {l.label}
               </a>
             </li>
@@ -71,7 +71,7 @@ export function Masthead() {
               <p className="font-sans text-sm font-medium text-ink-2">Settings</p>
               <div className="mt-3 flex items-center justify-between gap-3">
                 <span className="text-sm font-medium text-ink">Appearance</span>
-                <SegmentedControl size="sm" aria-label="Appearance" id="themeBtn">
+                <SegmentedControl size="sm" role="group" aria-label="Appearance" id="themeBtn">
                   <SegmentedControlItem
                     aria-pressed={mode === "system"}
                     data-pressed={mode === "system" ? "" : undefined}
@@ -113,9 +113,10 @@ export function Masthead() {
               <Drawer.Overlay className="z-40 bg-ink/20" style={{ position: "fixed", inset: 0 }} />
               <Drawer.Content className="z-50 inset-x-0 bottom-0 rounded-t-[20px] bg-surface p-5 text-ink" style={{ position: "fixed" }}>
                 <Drawer.Title className="text-ui font-medium">Contact</Drawer.Title>
+                <Drawer.Description className="sr-only">Email address and profile links.</Drawer.Description>
                 <ul className="mt-3 flex flex-col gap-3 text-sm">
                   <li className="flex items-center gap-2">
-                    <a className={`${tapTarget} font-mono text-xs text-ink-2 underline-offset-4 hover:underline`} href={`mailto:${identity.email}`}>
+                    <a className={`${tapTarget} rounded-[4px] font-mono text-xs text-ink-2 underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-blue`} href={`mailto:${identity.email}`}>
                       {identity.email}
                     </a>
                     <CopyButton
@@ -128,7 +129,7 @@ export function Masthead() {
                   </li>
                   {identity.links.map((l) => (
                     <li key={l.href}>
-                      <a className={`${tapTarget} font-mono text-xs text-ink-2`} href={l.href} target="_blank" rel="noreferrer noopener">
+                      <a className={`${tapTarget} rounded-[4px] font-mono text-xs text-ink-2 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-blue`} href={l.href} target="_blank" rel="noreferrer noopener">
                         {l.label}
                       </a>
                     </li>

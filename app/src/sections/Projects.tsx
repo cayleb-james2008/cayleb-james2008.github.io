@@ -85,7 +85,7 @@ function ProjectCard({ p, onOpenDemo }: { p: Project; onOpenDemo: (key: string) 
         ) : null}
         {p.figure ? <span className="w-fit max-w-full rounded-[6px] bg-track px-2 py-1 font-mono text-xs text-ink-2">{p.figure}</span> : null}
         {p.repo ? (
-          <a className={`${tapTarget} w-fit font-mono text-xs text-ink-2 underline-offset-4 hover:text-ink hover:underline active:text-blue`} href={`https://${p.repo}`} target="_blank" rel="noreferrer noopener">
+          <a className={`${tapTarget} w-fit rounded-[4px] font-mono text-xs text-ink-2 underline-offset-4 outline-none hover:text-ink hover:underline active:text-blue focus-visible:ring-2 focus-visible:ring-blue`} href={`https://${p.repo}`} target="_blank" rel="noreferrer noopener">
             {p.repo}
           </a>
         ) : p.repoPrivate ? (

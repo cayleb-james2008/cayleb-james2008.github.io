@@ -41,7 +41,7 @@ export const qa: QA[] = [
   {
     q: "Current projects",
     a: [
-      "Open-Ro (Roblox Studio IDE), OpenBell (Kalshi v2 research and execution terminal), Fleet (multi-agent control center), and Ergon (self-hosted personal workforce agent platform).",
+      "Open-Ro (Roblox Studio IDE and game-shipping QA playbook), OpenBell (Kalshi v2 research and execution terminal), Fleet (shared multi-agent harness across Antigravity, Claude Code & Desktop, OpenCode, and Codex), and Ergon (self-hosted personal workforce agent platform).",
     ],
     link: { label: "Browse all projects", href: "/projects/" },
   },
@@ -101,7 +101,7 @@ export const productPages: ProductPage[] = [
   {
     name: "Open-Ro",
     href: "/projects/openro.html",
-    pitch: "AI IDE for Roblox Studio, written in Rust and React, with Luau diffs, snapshot rollback, and live Studio sync.",
+    pitch: "Single-binary Rust and React IDE for Roblox Studio paired with an active game-shipping playbook and deterministic QA toolchain.",
     img: "/assets/projects/captures/openro-v1300-light.png",
     darkImg: "/assets/projects/captures/openro-v1300-dark.png",
     alt: "Open-Ro workspace showing Explorer, Studio thread, and Luau code workbench.",
@@ -117,7 +117,7 @@ export const productPages: ProductPage[] = [
   {
     name: "Fleet",
     href: "/projects/fleet.html",
-    pitch: "Control center for multi-agent work across Antigravity, OpenCode, Claude Code, and Hermes.",
+    pitch: "Shared harness across Antigravity, Claude Code & Desktop, OpenCode, and Codex (v3.2.2), with Trust Pyramid fleet audit, efficiency-gated self-improvement, and an OpenCode GUI panel.",
     img: "/assets/projects/captures/fleet-v1310-light.png",
     darkImg: "/assets/projects/captures/fleet-v1310-dark.png",
     alt: "Fleet sidebar showing triage inbox, gate readiness, and swarm worktree controls.",

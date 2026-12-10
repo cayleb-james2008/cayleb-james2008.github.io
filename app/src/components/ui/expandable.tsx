@@ -5,6 +5,7 @@ import React, {
   ReactNode,
   useContext,
   useEffect,
+  useRef,
   useState,
 } from "react"
 import {
@@ -12,6 +13,7 @@ import {
   HTMLMotionProps,
   motion,
   TargetAndTransition,
+  Transition,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -148,9 +150,9 @@ const Expandable = React.forwardRef<HTMLDivElement, ExpandableProps>(
 
 // Simplify animation types
 type AnimationPreset = {
-  initial: { [key: string]: any }
-  animate: { [key: string]: any }
-  exit: { [key: string]: any }
+  initial: TargetAndTransition
+  animate: TargetAndTransition
+  exit: TargetAndTransition
 }
 
 // Update ANIMATION_PRESETS type
@@ -219,7 +221,7 @@ interface AnimationProps {
   initial?: TargetAndTransition
   animate?: TargetAndTransition
   exit?: TargetAndTransition
-  transition?: any
+  transition?: Transition
 }
 
 // Inside ExpandableContent component
@@ -388,6 +390,16 @@ const ExpandableCard = React.forwardRef<HTMLDivElement, ExpandableCardProps>(
     // Apply spring animation to the motion values
     const smoothWidth = useSpring(animatedWidth, springConfig)
     const smoothHeight = useSpring(animatedHeight, springConfig)
+    const reduced = useReducedMotion()
+    const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+    useEffect(() => {
+      return () => {
+        if (hoverTimerRef.current !== null) {
+          clearTimeout(hoverTimerRef.current)
+        }
+      }
+    }, [])
 
     // Effect to update the animated dimensions when expansion state changes
     useEffect(() => {
@@ -411,14 +423,16 @@ const ExpandableCard = React.forwardRef<HTMLDivElement, ExpandableCardProps>(
     // Handler for hover start event
     const handleHover = () => {
       if (hoverToExpand && !isExpanded) {
-        setTimeout(toggleExpand, expandDelay)
+        if (hoverTimerRef.current !== null) clearTimeout(hoverTimerRef.current)
+        hoverTimerRef.current = setTimeout(toggleExpand, expandDelay)
       }
     }
 
     // Handler for hover end event
     const handleHoverEnd = () => {
       if (hoverToExpand && isExpanded) {
-        setTimeout(toggleExpand, collapseDelay)
+        if (hoverTimerRef.current !== null) clearTimeout(hoverTimerRef.current)
+        hoverTimerRef.current = setTimeout(toggleExpand, collapseDelay)
       }
     }
 
@@ -429,13 +443,19 @@ const ExpandableCard = React.forwardRef<HTMLDivElement, ExpandableCardProps>(
         style={{
           // Set width and height based on expansion direction
           width:
-            expandDirection === "vertical" ? collapsedSize.width : smoothWidth,
+            expandDirection === "vertical"
+              ? collapsedSize.width
+              : reduced
+                ? animatedWidth
+                : smoothWidth,
           height:
             expandDirection === "horizontal"
               ? collapsedSize.height
-              : smoothHeight,
+              : reduced
+                ? animatedHeight
+                : smoothHeight,
         }}
-        transition={springConfig}
+        transition={reduced ? { duration: 0 } : springConfig}
         onHoverStart={handleHover}
         onHoverEnd={handleHoverEnd}
         {...props}

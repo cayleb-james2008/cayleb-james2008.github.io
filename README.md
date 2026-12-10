@@ -16,9 +16,9 @@ cd app && npm ci && npm run build
 
 | Project | What it is | Source |
 | --- | --- | --- |
-| **Open-Ro** | Local agent swarm that builds Roblox games end to end | [cayleb-james2008/open-ro](https://github.com/cayleb-james2008/open-ro) |
-| **OpenBell** | Rust trading research and Kalshi v2 terminal with kill switch | [cayleb-james2008/openbell](https://github.com/cayleb-james2008/openbell) |
-| **Fleet** | Shared harness across Antigravity, Claude Desktop, OpenCode, and Codex | [cayleb-james2008/fleet](https://github.com/cayleb-james2008/fleet) |
+| **Open-Ro** | Single-binary Rust and React Roblox Studio IDE plus active game-shipping playbook and QA toolchain | [cayleb-james2008/open-ro](https://github.com/cayleb-james2008/open-ro) |
+| **OpenBell** | Rust trading research and Kalshi v2 terminal with risk limits and kill switch | Private repository ([overview](https://cayleb-james2008.github.io/projects/openbell.html)) |
+| **Fleet** | Shared harness across Antigravity, Claude Code & Desktop, OpenCode, and Codex (`v3.2.2`) | [cayleb-james2008/fleet](https://github.com/cayleb-james2008/fleet) |
 | **Ergon** | One proactive AI work agent per employee in Rust + React | [cayleb-james2008/ergon](https://github.com/cayleb-james2008/ergon) |
 
 ## Develop

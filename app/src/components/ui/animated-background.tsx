@@ -1,19 +1,31 @@
 'use client';
 import { cn } from '@/lib/utils';
-import { AnimatePresence, Transition, motion } from 'motion/react';
+import { AnimatePresence, Transition, motion, useReducedMotion } from 'motion/react';
 import {
   Children,
   cloneElement,
+  isValidElement,
   ReactElement,
+  ReactNode,
   useEffect,
   useState,
   useId,
 } from 'react';
 
+type AnimatedChildProps = {
+  'data-id': string;
+  'data-checked'?: string;
+  className?: string;
+  children?: ReactNode;
+  onClick?: () => void;
+  onMouseEnter?: () => void;
+  onMouseLeave?: () => void;
+};
+
 export type AnimatedBackgroundProps = {
   children:
-    | ReactElement<{ 'data-id': string }>[]
-    | ReactElement<{ 'data-id': string }>;
+    | ReactElement<AnimatedChildProps>[]
+    | ReactElement<AnimatedChildProps>;
   defaultValue?: string;
   onValueChange?: (newActiveId: string | null) => void;
   className?: string;
@@ -31,6 +43,7 @@ export function AnimatedBackground({
 }: AnimatedBackgroundProps) {
   const [activeId, setActiveId] = useState<string | null>(null);
   const uniqueId = useId();
+  const reduced = useReducedMotion();
 
   const handleSetActiveId = (id: string | null) => {
     setActiveId(id);
@@ -46,7 +59,10 @@ export function AnimatedBackground({
     }
   }, [defaultValue]);
 
-  return Children.map(children, (child: any, index) => {
+  return Children.map(children, (child, index) => {
+    if (!isValidElement<AnimatedChildProps>(child)) {
+      return child;
+    }
     const id = child.props['data-id'];
 
     const interactionProps = enableHover
@@ -72,7 +88,7 @@ export function AnimatedBackground({
             <motion.div
               layoutId={`background-${uniqueId}`}
               className={cn('absolute inset-0', className)}
-              transition={transition}
+              transition={reduced ? { duration: 0 } : transition}
               initial={{ opacity: defaultValue ? 1 : 0 }}
               animate={{
                 opacity: 1,

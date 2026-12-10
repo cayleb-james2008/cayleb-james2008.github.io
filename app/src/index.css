@@ -38,9 +38,16 @@
 }
 
 /* Vaul ignores prefers-reduced-motion: its sheet and overlay travel with CSS *animations* (slideFromBottom,
-   slideToBottom, fadeIn, fadeOut) and a transform transition. Both durations are cut on the real attributes. */
+   slideToBottom, fadeIn, fadeOut) and a transform transition. Both durations are cut on the real attributes,
+   along with tab/segmented indicators and view transitions. */
 @media (prefers-reduced-motion: reduce) {
-  [data-vaul-drawer], [data-vaul-overlay], [role="dialog"], [data-state] { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  html { scroll-behavior: auto !important; }
+  [data-vaul-drawer], [data-vaul-overlay], [role="dialog"], [data-state],
+  [data-slot="tab-indicator"], [data-slot="segmented-control-indicator"] {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  ::view-transition-group(root) { animation-duration: 0.01ms !important; }
 }
 
 /* A control that sets no transition of its own still eases its colour, surface, border and ring on the house timing (a utility class on the
@@ -50,6 +57,10 @@
   a, button, summary, [role="button"], [role="tab"] { touch-action: manipulation; }
   html, body { overflow-x: clip; }
   code, pre, kbd, samp, .font-mono { font-size-adjust: from-font; }
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
   a, button, [role="tab"], [role="button"], input, summary {
     transition: color var(--dur-press) var(--ease-house), background-color var(--dur-press) var(--ease-house), border-color var(--dur-press) var(--ease-house), box-shadow var(--dur-press) var(--ease-house);
   }

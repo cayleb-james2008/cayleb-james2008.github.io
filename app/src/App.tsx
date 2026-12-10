@@ -23,7 +23,7 @@ function Shell() {
   const openDemo = (key: string) => { setDemo(key); document.getElementById("live-demos")?.scrollIntoView({ block: "start" }); };
   return (
     <>
-      <a href="#summary" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[9px] focus:bg-surface focus:px-3 focus:py-2 focus:text-sm focus:text-ink">
+      <a href="#summary" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[9px] focus:bg-surface focus:px-3 focus:py-2 focus:text-sm focus:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue">
         Skip to the record
       </a>
       <div className="mx-auto flex w-full max-w-[1120px] flex-col px-5 pb-8 md:px-10">

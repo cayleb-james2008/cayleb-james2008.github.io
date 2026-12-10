@@ -26,7 +26,7 @@ export function Skills() {
             aria-label="Filter skills"
             className="max-w-[18rem]"
           />
-          <p className="flex items-center gap-2 font-mono text-xs text-ink-2">
+          <p className="flex items-center gap-2 font-mono text-xs text-ink-2" role="status" aria-live="polite" aria-atomic="true">
             <span className="inline-flex items-center rounded-[6px] bg-track px-2 py-1 text-xs text-ink-2 tabular-nums">{shown} of {total}</span> shown
           </p>
         </div>
