@@ -1,0 +1,74 @@
+// copy-guard.mjs: CI and the build fail if the owner-approved copy is rewritten or banned content comes back.
+// Sync jobs may update links. They may not rewrite prose, add descriptions, feature lists, version pins or counts, or bring back
+// removed projects. See COPY-RULES.md.
+//   node scripts/copy-guard.mjs               run the checks
+//   node scripts/copy-guard.mjs --print-hash  print the hash of the frozen copy (only Cayleb updates FROZEN_SHA256)
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+
+const root = path.resolve(import.meta.dirname, "..");
+const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
+const exists = (f) => fs.existsSync(path.join(root, f));
+const fail = [];
+const c = await import(pathToFileURL(path.join(root, "src/content.mjs")).href);
+
+// 1. The frozen copy (name, tagline, experience, education, demo names and labels) must match the approved hash.
+const FROZEN_SHA256 = "5c25e32ae9a26cac0154d73eeb20f635935e77c2f360c42b6a2b1b3219859bbc";
+const frozen = JSON.stringify([c.identity, c.experience, c.education, c.demos.map((d) => [d.name, d.label]), c.pdfProjects.map((p) => p.name)]);
+const hash = crypto.createHash("sha256").update(frozen).digest("hex");
+if (process.argv.includes("--print-hash")) { console.log(hash); process.exit(0); }
+if (hash !== FROZEN_SHA256) fail.push("src/content.mjs: the frozen copy changed (sha256 " + hash + "). Only Cayleb changes this text.");
+
+// 2. Names and topics that must never appear on a public page. Written with character classes so they are not plain text here.
+const banned = /\b(Op[e]n-?B[e]ll|Op[e]n-?K[a]l|K[a]lshi|Op[e]n-?R[o]|S[o]phos|d[o]tz|Asm[o]deus|Industry A[I] Suite|prediction[ -]market|trading (bot|terminal|research))\b/i;
+const publicFiles = ["README.md", "AGENTS.md", "COPY-RULES.md", "index.html", "resume.html", "src/content.mjs", "scripts/build.mjs"];
+for (const f of publicFiles) {
+  if (!exists(f)) continue;
+  const hit = read(f).match(banned);
+  if (hit) fail.push(f + ': "' + hit[0] + '" must not appear (removed by the owner).');
+}
+for (const g of ["projects", "demos", "app", "lab", "site", "assets/video", "assets/projects"]) {
+  if (exists(g)) fail.push(g + "/ was removed by the owner and must not come back.");
+}
+
+// 3. The page is a name, one or two sentences, demos, and contact. Nothing else.
+const idx = read("index.html");
+const sentences = (c.identity.role.match(/[.!?](\s|$)/g) || []).length;
+if (sentences < 1 || sentences > 2) fail.push("identity.role must be one or two sentences (found " + sentences + ").");
+if ((idx.match(/<p[ >]/g) || []).length !== 1 + c.demos.length) fail.push("index.html: only the tagline and one short label per demo are allowed as text (no paragraphs).");
+if (/<(ul|ol)\b/.test(idx.replace(/<footer>[\s\S]*<\/footer>/, ""))) fail.push("index.html: no lists outside the contact footer.");
+for (const d of c.demos) {
+  if (d.label.length > 40) fail.push("demos: the label for " + d.name + " must be 40 characters or fewer.");
+  if (!/^https:\/\/cayleb-james2008\.github\.io\//.test(d.demo)) fail.push("demos: " + d.name + " must point at a public demo on this domain.");
+}
+if (JSON.stringify(c.demos.map((d) => d.name)) !== JSON.stringify(["Ergon"])) fail.push("demos must be exactly Ergon (a project needs a current public demo and Cayleb's approval to be added).");
+if (JSON.stringify(c.pdfProjects.map((p) => p.name)) !== JSON.stringify(["Ergon", "Fleet"])) fail.push("pdfProjects must be exactly Ergon and Fleet (names and links only).");
+
+// 4. No version pins or counts in public prose; releases are linked, not quoted.
+for (const f of ["README.md", "index.html", "resume.html", "src/content.mjs"]) {
+  const s = read(f);
+  const v = s.match(/\bv\d+\.\d+\.\d+\b/);
+  if (v) fail.push(f + ': version pin "' + v[0] + '" is not allowed.');
+  const t = s.match(/\b\d[\d,]*\+?\s+(verified\s+)?(tests|checks|commits|contributions)\b/i);
+  if (t) fail.push(f + ': count "' + t[0] + '" is not allowed (it cannot be verified from the page).');
+}
+
+// 5. Share tags, and an indexable résumé page.
+for (const f of ["index.html", "resume.html"]) {
+  const s = read(f);
+  for (const tag of ['rel="canonical"', 'property="og:title"', 'property="og:image"', 'name="twitter:card"'])
+    if (!s.includes(tag)) fail.push(f + ": missing " + tag + ".");
+  if (/noindex/.test(s)) fail.push(f + " must be indexable (no noindex).");
+}
+
+// 6. index.html and resume.html are generated from src/content.mjs and must be current. Rebuild the PDF with scripts/make-assets.mjs.
+const { outOfDate } = await import(pathToFileURL(path.join(root, "scripts/build.mjs")).href);
+for (const f of outOfDate()) fail.push(f + " is out of date. Run: node scripts/build.mjs (then node scripts/make-assets.mjs).");
+
+if (fail.length) {
+  console.error("copy-guard FAILED. Read COPY-RULES.md before changing site copy.\n- " + fail.join("\n- "));
+  process.exit(1);
+}
+console.log("copy-guard ok");
