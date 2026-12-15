@@ -1,30 +1,13 @@
 # cayleb-james2008.github.io
 
-**Interactive portfolio and résumé site for Cayleb Alvarez-James, featuring working product demos.**
+Portfolio and résumé page for Cayleb Alvarez-James: https://cayleb-james2008.github.io/
 
-[live site](https://cayleb-james2008.github.io/) &nbsp;·&nbsp; [résumé](https://cayleb-james2008.github.io/resume.html) &nbsp;·&nbsp; [PDF](Cayleb-Alvarez-James-Resume.pdf) &nbsp;·&nbsp; [license](LICENSE)
-
-## Quick start
-
-Run the site locally in development mode or rebuild the static output (`index.html` and `assets/`):
+`index.html` and `resume.html` are plain static pages generated from `src/content.mjs`. There is nothing to install. Type is self-hosted in `fonts/` (Instrument Serif and Geist, SIL OFL), and the page plus fonts stays under 100 KB. The Ergon and Fleet demos are shown in browser plates and OpenRo as a small card. The Fleet demo is a static page in `fleet-demo/` (no dependencies, no network calls). To add a project, add an entry to `demos` in `src/content.mjs` (the copy guard requires Cayleb's approval for that).
 
 ```sh
-cd app && npm ci && npm run build
+node scripts/build.mjs         # regenerate index.html and resume.html
+node scripts/make-assets.mjs   # reprint the PDF and the share card (needs Chrome or Chromium)
+node scripts/copy-guard.mjs    # check the copy rules in COPY-RULES.md
 ```
 
-## Featured projects
-
-| Project | What it is | Source |
-| --- | --- | --- |
-| **Open-Ro** | Single-binary Rust and React Roblox Studio IDE plus active game-shipping playbook and QA toolchain | [cayleb-james2008/open-ro](https://github.com/cayleb-james2008/open-ro) |
-| **OpenBell** | Rust trading research and Kalshi v2 terminal with risk limits and kill switch | Private repository ([overview](https://cayleb-james2008.github.io/projects/openbell.html)) |
-| **Fleet** | Shared harness across Antigravity, Claude Code & Desktop, OpenCode, and Codex (`v3.2.2`) | [cayleb-james2008/fleet](https://github.com/cayleb-james2008/fleet) |
-| **Ergon** | One proactive AI work agent per employee in Rust + React | [cayleb-james2008/ergon](https://github.com/cayleb-james2008/ergon) |
-
-## Develop
-
-The page source lives in `app/`. Rebuild the static root `index.html` and `assets/` bundle with:
-
-```sh
-cd app && npm ci && npm run build
-```
+[Résumé PDF](Cayleb-Alvarez-James-Resume.pdf) · [license](LICENSE)
