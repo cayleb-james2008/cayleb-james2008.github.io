@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cayleb Alvarez-James: Ergon, an AI work agent</title>
-<meta name="description" content="Cayleb Alvarez-James. I build AI agent software. Ergon gives every employee a work agent that asks before it acts.">
+<title>Cayleb Alvarez-James: AI systems and agentic infrastructure</title>
+<meta name="description" content="Cayleb Alvarez-James. I build AI systems and agentic infrastructure that anyone can actually use, no matter how technical they are.">
 <link rel="canonical" href="https://cayleb-james2008.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cayleb Alvarez-James">
-<meta property="og:title" content="Cayleb Alvarez-James: Ergon, an AI work agent">
-<meta property="og:description" content="I build AI agent software. Ergon gives every employee a work agent that asks before it acts.">
+<meta property="og:title" content="Cayleb Alvarez-James: AI systems and agentic infrastructure">
+<meta property="og:description" content="I build AI systems and agentic infrastructure that anyone can actually use, no matter how technical they are.">
 <meta property="og:url" content="https://cayleb-james2008.github.io/">
 <meta property="og:image" content="https://cayleb-james2008.github.io/assets/og/card.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -40,7 +40,7 @@ a:focus-visible{outline:1px solid var(--acc);outline-offset:6px;border-radius:4p
 h1{margin:0;font:400 clamp(58px,13.4vw,196px)/.88 var(--serif);letter-spacing:-.035em}
 h1 span{display:block}
 h1 em{display:block;white-space:nowrap;font-style:italic;color:var(--acc);letter-spacing:-.04em;margin-left:-.02em}
-.lede{margin:clamp(28px,4vw,48px) 0 0;max-width:27ch;color:var(--mut);font-size:clamp(19px,2.3vw,28px);line-height:1.32;letter-spacing:-.02em}
+.lede{margin:clamp(28px,4vw,48px) 0 0;max-width:34ch;color:var(--mut);font-size:clamp(19px,2.2vw,28px);line-height:1.32;letter-spacing:-.02em}
 .cue{display:inline-flex;align-items:center;gap:14px;margin-top:clamp(36px,6vh,64px);color:var(--mut);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 .cue i{display:block;width:56px;height:1px;background:linear-gradient(90deg,var(--acc),transparent);transform-origin:left;animation:cue 2.6s var(--ease) infinite}
 .project{position:relative;padding-top:clamp(88px,15vw,208px)}
@@ -54,6 +54,12 @@ h2{margin:0;font:400 clamp(48px,8vw,116px)/.9 var(--serif);letter-spacing:-.03em
 .open{display:inline-flex;gap:8px;font-size:15px;border-bottom:1px solid var(--hair2);padding-bottom:2px;transition:border-color .3s,color .3s}
 .open span{display:inline-block;transition:transform .35s var(--ease)}
 .open:hover{border-color:var(--acc);color:var(--acc)}.open:hover span{transform:translate(2px,-2px)}
+.project.small{padding-top:clamp(64px,9vw,120px)}
+.mini{display:grid;grid-template-columns:minmax(64px,1fr) minmax(0,5fr) minmax(0,4fr);column-gap:24px;align-items:center;padding:clamp(22px,3vw,36px);border:1px solid var(--hair2);border-radius:22px;background:linear-gradient(180deg,rgba(239,233,221,.045),rgba(239,233,221,.012));transition:border-color .4s,box-shadow .6s var(--ease),transform .5s var(--ease)}
+.mini:hover{border-color:rgba(205,172,114,.6);box-shadow:0 0 120px -30px rgba(205,172,114,.3);transform:translateY(-2px)}
+.mini h2{font-size:clamp(38px,5vw,64px)}
+.mini .p-meta{padding-bottom:0}
+.mini:hover .open{border-color:var(--acc);color:var(--acc)}.mini:hover .open span span,.mini:hover .open>span{transform:translate(2px,-2px)}
 .device{position:relative;margin:clamp(32px,5vw,64px) 0 0;padding:1px;border-radius:22px;background:linear-gradient(180deg,rgba(239,233,221,.3),rgba(239,233,221,.05) 38%,rgba(239,233,221,.12));box-shadow:0 70px 140px -40px rgba(0,0,0,.95),0 0 160px -30px rgba(205,172,114,.28);transition:box-shadow .6s var(--ease),transform .6s var(--ease)}
 .device:hover{box-shadow:0 70px 140px -40px rgba(0,0,0,.95),0 0 200px -20px rgba(205,172,114,.4)}
 .frame{overflow:hidden;border-radius:21px;background:#0d0d10}
@@ -81,7 +87,7 @@ h1 span{animation-delay:.08s}h1 em{animation-delay:.18s}.lede{animation-delay:.3
 .js .reveal.in{opacity:1;transform:none}
 .js .reveal.d1{transition-delay:.12s}
 @media (max-width:760px){
-.p-head{grid-template-columns:1fr;row-gap:14px}.p-meta{justify-content:flex-start;padding-bottom:0}
+.p-head,.mini{grid-template-columns:1fr;row-gap:14px}.p-meta{justify-content:flex-start;padding-bottom:0}
 .hero::before{background:repeating-linear-gradient(90deg,var(--hair) 0 1px,transparent 1px calc(100% / 3))}
 .device{border-radius:18px}.frame{border-radius:17px}.chrome{height:36px;padding:0 12px}.url{font-size:11px;padding:4px 12px;max-width:62%}
 .screen{aspect-ratio:auto;height:76svh;min-height:480px}
@@ -94,7 +100,7 @@ h1{font-size:min(18.4vw,84px)}.legal{font-size:12px}
 <svg class="mark" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="11.5" stroke="currentColor" stroke-width="1"/><circle cx="14" cy="14" r="4.2" stroke="currentColor" stroke-width="1"/><circle cx="22.2" cy="7.2" r="1.7" fill="currentColor"/></svg>
 <div class="hero-main">
 <h1><span>Cayleb</span><em>Alvarez-James</em></h1>
-<p class="lede">I build AI agent software. Ergon gives every employee a work agent that asks before it acts.</p>
+<p class="lede">I build AI systems and agentic infrastructure that anyone can actually use, no matter how technical they are.</p>
 <a class="cue" href="#ergon"><span>Scroll</span><i></i></a>
 </div>
 </header>
@@ -112,6 +118,30 @@ h1{font-size:min(18.4vw,84px)}.legal{font-size:12px}
 <div class="screen"><iframe src="https://cayleb-james2008.github.io/ergon/" title="Ergon demo" loading="lazy" allow="clipboard-write"></iframe></div>
 </div>
 </figure>
+</div>
+</section>
+<section class="project" id="fleet">
+<div class="wrap">
+<div class="p-head reveal">
+<span class="idx">02</span>
+<h2>Fleet</h2>
+<div class="p-meta"><p class="label">Self-improving agent harness</p><span class="live"><i></i>Live</span><a class="open" href="https://cayleb-james2008.github.io/fleet-demo/">Open <span>↗</span></a></div>
+</div>
+<figure class="device reveal d1" style="margin-inline:0">
+<div class="frame">
+<div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">cayleb-james2008.github.io/fleet-demo</span></div>
+<div class="screen"><iframe src="/fleet-demo/" title="Fleet demo" loading="lazy" allow="clipboard-write"></iframe></div>
+</div>
+</figure>
+</div>
+</section>
+<section class="project small" id="openrow">
+<div class="wrap">
+<a class="mini reveal" href="https://github.com/cayleb-james2008/open-ro">
+<span class="idx">03</span>
+<h2>OpenRow</h2>
+<div class="p-meta"><p class="label">Shared workflow vault for Roblox development</p><span class="open">Repository <span>↗</span></span></div>
+</a>
 </div>
 </section>
 </main>

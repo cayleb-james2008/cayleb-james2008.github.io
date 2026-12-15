@@ -13,7 +13,7 @@ const c = await import(pathToFileURL(path.join(root, "src/content.mjs")).href);
 const { SITE, identity, PDF, demos, pdfProjects, experience, education } = c;
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const TITLE = identity.name + ": Ergon, an AI work agent";
+const TITLE = identity.name + ": AI systems and agentic infrastructure";
 const [FIRST, ...REST] = identity.name.split(" ");
 
 const head = (title, url, extra) =>
@@ -64,7 +64,7 @@ const SITE_CSS = [
   "h1{margin:0;font:400 clamp(58px,13.4vw,196px)/.88 var(--serif);letter-spacing:-.035em}",
   "h1 span{display:block}",
   "h1 em{display:block;white-space:nowrap;font-style:italic;color:var(--acc);letter-spacing:-.04em;margin-left:-.02em}",
-  ".lede{margin:clamp(28px,4vw,48px) 0 0;max-width:27ch;color:var(--mut);font-size:clamp(19px,2.3vw,28px);line-height:1.32;letter-spacing:-.02em}",
+  ".lede{margin:clamp(28px,4vw,48px) 0 0;max-width:34ch;color:var(--mut);font-size:clamp(19px,2.2vw,28px);line-height:1.32;letter-spacing:-.02em}",
   ".cue{display:inline-flex;align-items:center;gap:14px;margin-top:clamp(36px,6vh,64px);color:var(--mut);font-size:12px;letter-spacing:.16em;text-transform:uppercase}",
   ".cue i{display:block;width:56px;height:1px;background:linear-gradient(90deg,var(--acc),transparent);transform-origin:left;animation:cue 2.6s var(--ease) infinite}",
   /* projects */
@@ -79,6 +79,13 @@ const SITE_CSS = [
   ".open{display:inline-flex;gap:8px;font-size:15px;border-bottom:1px solid var(--hair2);padding-bottom:2px;transition:border-color .3s,color .3s}",
   ".open span{display:inline-block;transition:transform .35s var(--ease)}",
   ".open:hover{border-color:var(--acc);color:var(--acc)}.open:hover span{transform:translate(2px,-2px)}",
+  /* small card */
+  ".project.small{padding-top:clamp(64px,9vw,120px)}",
+  ".mini{display:grid;grid-template-columns:minmax(64px,1fr) minmax(0,5fr) minmax(0,4fr);column-gap:24px;align-items:center;padding:clamp(22px,3vw,36px);border:1px solid var(--hair2);border-radius:22px;background:linear-gradient(180deg,rgba(239,233,221,.045),rgba(239,233,221,.012));transition:border-color .4s,box-shadow .6s var(--ease),transform .5s var(--ease)}",
+  ".mini:hover{border-color:rgba(205,172,114,.6);box-shadow:0 0 120px -30px rgba(205,172,114,.3);transform:translateY(-2px)}",
+  ".mini h2{font-size:clamp(38px,5vw,64px)}",
+  ".mini .p-meta{padding-bottom:0}",
+  ".mini:hover .open{border-color:var(--acc);color:var(--acc)}.mini:hover .open span span,.mini:hover .open>span{transform:translate(2px,-2px)}",
   /* plate */
   ".device{position:relative;margin:clamp(32px,5vw,64px) 0 0;padding:1px;border-radius:22px;background:linear-gradient(180deg,rgba(239,233,221,.3),rgba(239,233,221,.05) 38%,rgba(239,233,221,.12));box-shadow:0 70px 140px -40px rgba(0,0,0,.95),0 0 160px -30px rgba(205,172,114,.28);transition:box-shadow .6s var(--ease),transform .6s var(--ease)}",
   ".device:hover{box-shadow:0 70px 140px -40px rgba(0,0,0,.95),0 0 200px -20px rgba(205,172,114,.4)}",
@@ -109,7 +116,7 @@ const SITE_CSS = [
   ".js .reveal.in{opacity:1;transform:none}",
   ".js .reveal.d1{transition-delay:.12s}",
   "@media (max-width:760px){",
-  ".p-head{grid-template-columns:1fr;row-gap:14px}.p-meta{justify-content:flex-start;padding-bottom:0}",
+  ".p-head,.mini{grid-template-columns:1fr;row-gap:14px}.p-meta{justify-content:flex-start;padding-bottom:0}",
   ".hero::before{background:repeating-linear-gradient(90deg,var(--hair) 0 1px,transparent 1px calc(100% / 3))}",
   ".device{border-radius:18px}.frame{border-radius:17px}.chrome{height:36px;padding:0 12px}.url{font-size:11px;padding:4px 12px;max-width:62%}",
   ".screen{aspect-ratio:auto;height:76svh;min-height:480px}",
@@ -128,15 +135,25 @@ export function indexPage() {
   const first = demos[0] ? demos[0].name : "";
   const sections = demos
     .map((d, i) => {
+      const num = String(i + 1).padStart(2, "0");
+      const id = esc(d.name.toLowerCase());
+      if (d.kind === "card") {
+        return (
+          '<section class="project small" id="' + id + '">\n<div class="wrap">\n' +
+          '<a class="mini reveal" href="' + esc(d.repo) + '">\n<span class="idx">' + num + "</span>\n<h2>" + esc(d.name) + "</h2>\n" +
+          '<div class="p-meta"><p class="label">' + esc(d.label) + '</p><span class="open">Repository <span>↗</span></span></div>\n</a>\n</div>\n</section>'
+        );
+      }
       const host = d.demo.replace(/^https?:\/\//, "").replace(/\/$/, "");
+      const src = d.local ? d.demo.replace(SITE, "") : d.demo;
       return (
-        '<section class="project" id="' + esc(d.name.toLowerCase()) + '">\n<div class="wrap">\n' +
-        '<div class="p-head reveal">\n<span class="idx">' + String(i + 1).padStart(2, "0") + "</span>\n<h2>" + esc(d.name) + "</h2>\n" +
+        '<section class="project" id="' + id + '">\n<div class="wrap">\n' +
+        '<div class="p-head reveal">\n<span class="idx">' + num + "</span>\n<h2>" + esc(d.name) + "</h2>\n" +
         '<div class="p-meta"><p class="label">' + esc(d.label) + '</p><span class="live"><i></i>Live</span>' +
         '<a class="open" href="' + esc(d.demo) + '">Open <span>↗</span></a></div>\n</div>\n' +
         '<figure class="device reveal d1" style="margin-inline:0">\n<div class="frame">\n' +
         '<div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">' + esc(host) + "</span></div>\n" +
-        '<div class="screen"><iframe src="' + esc(d.demo) + '" title="' + esc(d.name) + ' demo" loading="lazy" allow="clipboard-write"></iframe></div>\n' +
+        '<div class="screen"><iframe src="' + esc(src) + '" title="' + esc(d.name) + ' demo" loading="lazy" allow="clipboard-write"></iframe></div>\n' +
         "</div>\n</figure>\n</div>\n</section>"
       );
     })
@@ -209,7 +226,7 @@ export function resumePage() {
     "<p>" + esc(identity.role) + "</p>",
     "<p>" + [esc(identity.location), link("mailto:" + identity.email, identity.email), link(identity.github.href, identity.github.label), link(SITE + "/", "cayleb-james2008.github.io")].join(" · ") + "</p>",
     "</header>",
-    "<section><h2>Projects</h2><ul>" + pdfProjects.map((p) => "<li>" + link(p.href, p.name) + " · " + esc(p.href.replace("https://", "")) + "</li>").join("") + "</ul></section>",
+    "<section><h2>Projects</h2><ul>" + pdfProjects.map((p) => "<li>" + link(p.href, p.name) + " · " + esc(p.href.replace("https://", "")) + (p.line ? ". " + esc(p.line) : "") + "</li>").join("") + "</ul></section>",
     "<section><h2>Experience</h2><ul>" +
       experience.map((e) => "<li><strong>" + esc(e.org) + '</strong> <span class="date">' + esc(e.date) + "</span>. " + esc(e.line) + "</li>").join("") +
       "</ul></section>",

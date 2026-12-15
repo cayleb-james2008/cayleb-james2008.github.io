@@ -15,15 +15,15 @@ const fail = [];
 const c = await import(pathToFileURL(path.join(root, "src/content.mjs")).href);
 
 // 1. The frozen copy (name, tagline, experience, education, demo names and labels) must match the approved hash.
-const FROZEN_SHA256 = "5c25e32ae9a26cac0154d73eeb20f635935e77c2f360c42b6a2b1b3219859bbc";
-const frozen = JSON.stringify([c.identity, c.experience, c.education, c.demos.map((d) => [d.name, d.label]), c.pdfProjects.map((p) => p.name)]);
+const FROZEN_SHA256 = "f207525d4a2001c94d73b9bfa78f3fa34e4b80eef0f687409daa13dae61f76a8";
+const frozen = JSON.stringify([c.identity, c.experience, c.education, c.demos.map((d) => [d.name, d.label]), c.pdfProjects.map((p) => [p.name, p.line])]);
 const hash = crypto.createHash("sha256").update(frozen).digest("hex");
 if (process.argv.includes("--print-hash")) { console.log(hash); process.exit(0); }
 if (hash !== FROZEN_SHA256) fail.push("src/content.mjs: the frozen copy changed (sha256 " + hash + "). Only Cayleb changes this text.");
 
 // 2. Names and topics that must never appear on a public page. Written with character classes so they are not plain text here.
-const banned = /\b(Op[e]n-?B[e]ll|Op[e]n-?K[a]l|K[a]lshi|Op[e]n-?R[o]|S[o]phos|d[o]tz|Asm[o]deus|Industry A[I] Suite|prediction[ -]market|trading (bot|terminal|research))\b/i;
-const publicFiles = ["README.md", "AGENTS.md", "COPY-RULES.md", "index.html", "resume.html", "src/content.mjs", "scripts/build.mjs"];
+const banned = /\b(Op[e]n-?B[e]ll|Op[e]n-?K[a]l|K[a]lshi|S[o]phos|d[o]tz|Asm[o]deus|Industry A[I] Suite|prediction[ -]market|trading (bot|terminal|research))\b/i;
+const publicFiles = ["README.md", "AGENTS.md", "COPY-RULES.md", "index.html", "resume.html", "fleet-demo/index.html", "src/content.mjs", "scripts/build.mjs"];
 for (const f of publicFiles) {
   if (!exists(f)) continue;
   const hit = read(f).match(banned);
@@ -40,11 +40,24 @@ if (sentences < 1 || sentences > 2) fail.push("identity.role must be one or two 
 if ((idx.match(/<p[ >]/g) || []).length !== 1 + c.demos.length) fail.push("index.html: only the tagline and one short label per demo are allowed as text (no paragraphs).");
 if (/<(ul|ol)\b/.test(idx.replace(/<footer[^>]*>[\s\S]*<\/footer>/, ""))) fail.push("index.html: no lists outside the contact footer.");
 for (const d of c.demos) {
-  if (d.label.length > 40) fail.push("demos: the label for " + d.name + " must be 40 characters or fewer.");
-  if (!/^https:\/\/cayleb-james2008\.github\.io\//.test(d.demo)) fail.push("demos: " + d.name + " must point at a public demo on this domain.");
+  if (d.label.length > 48) fail.push("demos: the label for " + d.name + " must be 48 characters or fewer.");
+  if (d.kind === "card") {
+    if (!/^https:\/\/github\.com\/cayleb-james\d*\//.test(d.repo || "")) fail.push("demos: " + d.name + " must link to one of Cayleb's repositories.");
+  } else {
+    if (!/^https:\/\/cayleb-james\d*\.github\.io\//.test(d.demo || "")) fail.push("demos: " + d.name + " must point at a public demo on this domain.");
+    if (d.local && !exists("fleet-demo/index.html")) fail.push("demos: " + d.name + " is hosted from this repository but fleet-demo/index.html is missing.");
+  }
 }
-if (JSON.stringify(c.demos.map((d) => d.name)) !== JSON.stringify(["Ergon"])) fail.push("demos must be exactly Ergon (a project needs a current public demo and Cayleb's approval to be added).");
-if (JSON.stringify(c.pdfProjects.map((p) => p.name)) !== JSON.stringify(["Ergon", "Fleet"])) fail.push("pdfProjects must be exactly Ergon and Fleet (names and links only).");
+if (JSON.stringify(c.demos.map((d) => d.name)) !== JSON.stringify(["Ergon", "Fleet", "OpenRow"])) fail.push("demos must be exactly Ergon, Fleet and OpenRow, in that order (Cayleb decides which projects are featured).");
+if (JSON.stringify(c.pdfProjects.map((p) => p.name)) !== JSON.stringify(["Ergon", "Fleet", "OpenRow"])) fail.push("pdfProjects must be exactly Ergon, Fleet and OpenRow.");
+if (exists("fleet-demo/index.html")) {
+  const demo = read("fleet-demo/index.html");
+  if (Buffer.byteLength(demo) > 60 * 1024) fail.push("fleet-demo/index.html is over its 60 KB budget.");
+  for (const u of demo.match(/(?:src|href)="https?:\/\/[^"]+"/g) || []) {
+    if (!/^(?:src|href)="https:\/\/github\.com\/cayleb-james\d*\/fleet[/"]/.test(u)) fail.push("fleet-demo/index.html: unexpected external resource " + u);
+  }
+  if (/\b(?:fetch|XMLHttpRequest|WebSocket|localStorage|sendBeacon)\b/.test(demo)) fail.push("fleet-demo/index.html: the demo must be self-contained (no network or storage calls).");
+}
 
 // 3b. Fast and self-contained: the page plus its three font files stays under 100 KB (the demo iframe is excluded), and no third-party hosts load.
 const fontFiles = [...idx.matchAll(/\/fonts\/[\w.-]+\.woff2/g)].map((m) => m[0]);

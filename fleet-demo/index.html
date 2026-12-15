@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet: harness map</title>
+<meta name="description" content="An interactive map of the Fleet harness: the orchestrator, the squad, the verifier gates and the self-improvement loop. The runs are simulated.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Instrument Serif";src:url(/fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(/fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Geist;src:url(/fonts/geist-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--bg:#08080a;--ink:#efe9dd;--mut:rgba(239,233,221,.62);--dim:rgba(239,233,221,.4);--hair:rgba(239,233,221,.1);--hair2:rgba(239,233,221,.2);--acc:#cdac72;--ok:#7fd6a0;--bad:#e5806f;--serif:"Instrument Serif","Iowan Old Style",Georgia,serif;--sans:Geist,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:400 14px/1.5 var(--sans);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(46rem 30rem at 88% -12%,rgba(205,172,114,.16),transparent 62%),radial-gradient(38rem 30rem at 0% 108%,rgba(110,104,170,.1),transparent 62%)}
+button{font:inherit;color:inherit;letter-spacing:inherit}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.app{position:relative;z-index:1;display:flex;flex-direction:column;height:100vh;min-height:520px}
+.bar{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--hair)}
+.brand{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.brand b{font:400 24px/1 var(--serif);letter-spacing:-.02em}
+.brand span{color:var(--dim);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.tabs{display:flex;padding:3px;gap:2px;border:1px solid var(--hair2);border-radius:99px;background:rgba(239,233,221,.03)}
+.tabs button{border:1px solid transparent;background:none;border-radius:99px;padding:6px 14px;color:var(--mut);cursor:pointer;transition:color .25s,background .25s,border-color .25s;white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);background:rgba(205,172,114,.14);border-color:rgba(205,172,114,.55)}
+.sim{margin-left:auto;display:inline-flex;align-items:center;gap:8px;color:var(--mut);font-size:11px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.sim i{width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.stage{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 280px}
+.canvas{position:relative;min-height:0;display:flex;flex-direction:column}
+#svg{flex:1;min-height:0;width:100%;display:block;padding:6px 10px 0}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 18px 14px}
+.btn{border:1px solid var(--hair2);background:rgba(239,233,221,.04);border-radius:99px;padding:8px 16px;cursor:pointer;transition:border-color .25s,background .25s,transform .3s var(--ease)}
+.btn:hover{border-color:var(--acc);background:rgba(205,172,114,.08)}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#16120a;font-weight:600}
+.btn.primary:hover{background:#dcbb82}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.tabs button:focus-visible,.spd button:focus-visible{outline:1px solid var(--acc);outline-offset:3px}
+.spd{display:inline-flex;gap:2px;margin-left:auto;align-items:center;color:var(--dim);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.spd span{margin-right:6px}
+.spd button{border:0;background:none;color:var(--mut);padding:5px 9px;border-radius:99px;cursor:pointer;font-size:12px;text-transform:none;letter-spacing:0}
+.spd button[aria-pressed=true]{color:var(--ink);background:rgba(239,233,221,.1)}
+.side{display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--hair);background:rgba(239,233,221,.015)}
+.detail{padding:20px 20px 16px;border-bottom:1px solid var(--hair)}
+.tag{display:inline-block;color:var(--acc);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.detail h3{margin:6px 0 8px;font:400 32px/1 var(--serif);letter-spacing:-.02em}
+.detail p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.55}
+.detail .src{display:inline-block;margin-top:12px;font:12px var(--mono);color:var(--acc)}
+.log{flex:1;min-height:90px;overflow:auto;padding:14px 20px;font:12px/1.5 var(--mono);color:var(--mut)}
+.log p{margin:0 0 8px;padding-left:12px;border-left:1px solid var(--hair2)}
+.log p.pass{border-color:var(--ok);color:#bfeacf}.log p.fail{border-color:var(--bad);color:#f3b9ad}.log p.adopt{border-color:var(--acc);color:var(--ink)}
+.log button{margin-top:4px;border:0;background:none;padding:0;color:var(--acc);cursor:pointer;font:inherit}
+.log button:hover{text-decoration:underline}
+.foot{padding:8px 18px;border-top:1px solid var(--hair);color:var(--dim);font-size:11.5px}
+.foot a{color:var(--mut)}
+/* graph */
+.edge{fill:none;stroke:rgba(239,233,221,.24);stroke-width:1.4;transition:stroke .3s}
+.edge.soft{stroke-dasharray:4 5}
+.edge.bad{stroke:rgba(229,128,111,.5)}
+.edge.on{stroke:var(--acc);stroke-width:2.2}
+.edge.on.bad{stroke:var(--bad)}
+.ahead{fill:rgba(239,233,221,.4)}
+.packet{fill:var(--acc);filter:drop-shadow(0 0 6px rgba(205,172,114,.9));opacity:0}
+.node{cursor:pointer;outline:none}
+.node rect.bg{fill:rgba(239,233,221,.035);stroke:rgba(239,233,221,.17);stroke-width:1;transition:fill .35s,stroke .35s}
+.node.gate rect.bg{stroke:rgba(205,172,114,.4)}
+.node:hover rect.bg,.node.sel rect.bg{stroke:var(--acc)}
+.node:focus-visible rect.bg{stroke:var(--acc);stroke-width:2}
+.node.seen rect.bg{stroke:rgba(205,172,114,.55)}
+.node.active rect.bg{fill:rgba(205,172,114,.15);stroke:var(--acc);stroke-width:1.6;filter:drop-shadow(0 0 12px rgba(205,172,114,.45))}
+.node.pass rect.bg{stroke:var(--ok);fill:rgba(127,214,160,.07)}
+.node.fail rect.bg{stroke:var(--bad);fill:rgba(229,128,111,.1)}
+.node.discard rect.bg{stroke-dasharray:4 4}
+.node text{pointer-events:none}
+.n-t{fill:var(--ink);font:400 20.5px var(--serif);letter-spacing:-.01em}
+.n-s{fill:var(--mut);font:400 13px var(--sans)}
+.n-l{fill:var(--ink);font:500 13.5px var(--sans)}
+.n-b{font:600 9.5px var(--sans);letter-spacing:.12em}
+.n-b.pass{fill:var(--ok)}.n-b.fail{fill:var(--bad)}.n-b.idle{fill:var(--dim)}
+.card{fill:rgba(239,233,221,.02);stroke:rgba(239,233,221,.1)}
+.card-t{fill:var(--mut);font:600 10.5px var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.mini{fill:rgba(239,233,221,.07);stroke:rgba(239,233,221,.2)}
+.node.active .mini{fill:rgba(205,172,114,.3);stroke:var(--acc)}
+.shield{fill:none;stroke:var(--acc);stroke-width:1.3}
+@media (prefers-reduced-motion:no-preference){.edge.soft{animation:flow 1.6s linear infinite}.btn.primary.cta{animation:glow 2.6s ease-in-out infinite}}
+@keyframes flow{to{stroke-dashoffset:-18}}
+@keyframes glow{50%{box-shadow:0 0 0 6px rgba(205,172,114,.16)}}
+@media (max-width:939px){
+html,body{height:auto}
+.app{height:auto;min-height:100vh}
+.bar{flex-wrap:wrap;padding:12px 14px;gap:10px}
+.sim{margin-left:0;order:3;width:100%}
+.stage{display:block}
+#svg{height:auto;max-width:520px;margin:0 auto;padding:0 8px}
+.canvas{align-items:stretch}
+.ctl{padding:10px 14px 14px}
+.side{border-left:0;border-top:1px solid var(--hair)}
+.log{max-height:260px}
+.foot{padding:10px 14px}
+.spd{margin-left:0}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="bar">
+<div class="brand"><b>Fleet</b><span>harness map</span></div>
+<div class="tabs" role="tablist" aria-label="View">
+<button role="tab" id="tab-arch" aria-selected="true">Architecture</button>
+<button role="tab" id="tab-loop" aria-selected="false">Self-improvement loop</button>
+</div>
+<span class="sim"><i></i>Illustrative simulation</span>
+</header>
+<main class="stage">
+<section class="canvas">
+<svg id="svg" role="group" aria-label="Fleet harness diagram"></svg>
+<div class="ctl">
+<button class="btn primary cta" id="play">Run a goal</button>
+<button class="btn" id="step">Step</button>
+<button class="btn" id="reset">Reset</button>
+<div class="spd" role="group" aria-label="Speed"><span>Speed</span><button data-s="0.6" aria-pressed="false">Slow</button><button data-s="1" aria-pressed="true">Normal</button><button data-s="1.8" aria-pressed="false">Fast</button></div>
+</div>
+</section>
+<aside class="side">
+<div class="detail" id="detail" aria-live="polite"></div>
+<div class="log" id="log" role="log" aria-label="Run log"></div>
+</aside>
+</main>
+<div class="foot">Roles, gates and files come from the <a href="https://github.com/cayleb-james2008/fleet" target="_blank" rel="noopener">Fleet repository</a>. The runs here are staged to show the shape of the system. They are not real results.</div>
+<noscript><div class="foot">Fleet runs a goal through recall, an orchestrator, read-only scouts, an architect, knights in isolated worktrees and a cold verifier, then saves lessons. Its evolve loop runs, evaluates, proposes, verifies and adopts a change only if every gate passes.</div></noscript>
+</div>
+<script>
+(function(){
+var NS="http://www.w3.org/2000/svg",REPO="https://github.com/cayleb-james2008/fleet/blob/main/";
+var $=function(s){return document.querySelector(s)};
+var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+
+var N={
+goal:{t:"Your goal",s:"plain words",tag:"Input",d:"A goal in your own words. Fleet asks a question up front only when the answer changes what gets built. Otherwise it runs to done without check-ins.",f:"CORE.md"},
+memory:{t:"Memory",s:"lessons and recall",tag:"Context",d:"At session start, decisions_hook.py injects prior decisions, ranked lessons and recall from memory. After the work, a short after-action review is saved, and a lesson that keeps coming back gets promoted into a check or a hook.",f:"scripts/decisions_hook.py"},
+commander:{t:"Orchestrator",s:"the commander",tag:"Coordinator",d:"Defines done as runnable checks, then sizes the squad. A lookup or one-file edit stays a single agent. Parallel or high-stakes work fans out into scouts, an architect, knights and sentinels.",f:"skills/fleet/SKILL.md"},
+scouts:{t:"Scouts",s:"read-only",tag:"Subagents",d:"Map the code, tests and live state before anything is planned. They are read-only, so they cannot change a thing.",f:"skills/fleet/SKILL.md"},
+architect:{t:"Architect",s:"plans, writes no code",tag:"Subagent",d:"Turns the request into the smallest verifiable plan: ordered steps, trust boundaries, and a bar where every item starts out failing and names the command that proves it.",f:"agents/architect.md"},
+knights:{t:"Knights",s:"one worktree each",tag:"Subagents",d:"The writers. Each one builds in its own isolated git worktree, so parallel changes never collide.",f:"skills/fleet/SKILL.md"},
+sentinel:{t:"Sentinel",s:"cold verifier gate",tag:"Verifier gate",d:"A fresh-context verifier that never saw the makers' reasoning. It runs real commands, attacks the edges, and returns PASS or FAIL with steps to reproduce. A bare 'done' is not proof.",f:"agents/verifier.md"},
+stopgate:{t:"Stop gate",s:"opt-in hook",tag:"Verifier gate",d:"A Stop hook that enforces the checks in an active contract before a session may end. If the bar is not met, the session does not stop.",f:"scripts/stop_gate.py"},
+handover:{t:"Handover",s:"observed proof",tag:"Output",d:"You get working code with the command output that was observed, any go-aheads still needed listed once, and the lessons saved.",f:"CORE.md"},
+apps:{t:"Four apps, one setup",s:"Antigravity, Claude, OpenCode, Codex",tag:"Distribution",d:"One installer syncs the rules, skills, hooks and memory into all four coding apps. Every run writes a backup and prints the exact restore command.",f:"scripts/install.py"},
+run:{t:"Run",s:"sessions and lessons",tag:"Stage 1",d:"Agents work with the harness and lessons pile up. A timer starts an evolve run every three days.",f:"scripts/evolve.py"},
+evaluate:{t:"Evaluate",s:"scout vs. sources",tag:"Stage 2",d:"A read-only web scout compares what the harness teaches now with newer primary sources. Every finding needs a source URL, and a GitHub source also needs a pinned commit and a permissive licence. Finding nothing is a good result.",f:"evolve/scout.md"},
+propose:{t:"Propose",s:"editor, offline copy",tag:"Stage 3",d:"An editor with no web and no shell changes a candidate copy in its own worktree. It may touch only the rules, agents and skills, never the Hard lines, and the total size may not grow past a cap.",f:"evolve/editor.md"},
+verify:{t:"Verify",s:"four gates",tag:"Stage 4",d:"The candidate has to clear every gate. One failure and it is thrown away.",f:"scripts/evolve.py"},
+adopt:{t:"Adopt",s:"ship and sync",tag:"Stage 5",d:"The change is committed, the version bumped and all four apps refreshed. Rollback is one command: fleet evolve rollback.",f:"scripts/evolve.py"},
+discard:{t:"Discard",s:"nothing ships",tag:"Outcome",d:"A rejected candidate is dropped and the outcome is recorded. Nothing ships, and the next run starts fresh.",f:"scripts/evolve.py"},
+g1:{t:"Code gate",s:"",tag:"Gate 1",d:"Checks the diff itself: only allowed files, the Hard lines section untouched, no link without a finding behind it, and the size under the cap.",f:"scripts/evolve.py"},
+g2:{t:"Tests and doctor",s:"",tag:"Gate 2",d:"Runs the unit tests and the doctor check, plus a secret scan when one is installed.",f:"scripts/evolve.py"},
+g3:{t:"Golden tasks",s:"",tag:"Gate 3",d:"Rule and agent edits are run against golden tasks, with repeat trials, against the current version. Nothing guarded may get worse, and any extra cost has to earn a gain.",f:"scripts/ratchet.py"},
+g4:{t:"Two cold reviewers",s:"",tag:"Gate 4",d:"Reviewer models that did not write the change read the diff and the findings. Each one must approve, so two model families judge every change. When unsure, reject.",f:"evolve/reviewer.md"}
+};
+var GATES=["g1","g2","g3","g4"];
+function E(a,as,b,bs,o){o=o||{};o.a=a;o.as=as;o.b=b;o.bs=bs;o.key=a+">"+b;return o}
+
+var L={
+arch:{
+ land:{vb:[900,560],pos:{goal:[20,236,120,64],commander:[190,216,150,104],scouts:[400,40,150,60],architect:[400,170,150,60],knights:[400,300,150,100],sentinel:[610,300,140,92],stopgate:[790,300,100,92],handover:[790,440,100,64],memory:[600,480,150,64],apps:[20,490,300,52]},
+ edges:[E("goal","r","commander","l"),E("commander","r","scouts","l"),E("scouts","b","architect","t"),E("architect","b","knights","t"),E("knights","r","sentinel","l"),E("sentinel","b","knights","b",{soft:1,bad:1,k:46,af:.5,bf:.5}),E("sentinel","r","stopgate","l"),E("stopgate","b","handover","t"),E("handover","l","memory","r"),E("memory","l","commander","b",{soft:1})]},
+ port:{vb:[380,610],pos:{goal:[164,8,160,48],memory:[8,86,96,56],commander:[136,84,216,64],scouts:[44,180,130,52],architect:[210,180,130,52],knights:[44,262,296,56],sentinel:[44,348,130,60],stopgate:[210,348,130,60],handover:[210,438,130,52],apps:[44,538,296,48]},
+ edges:[E("goal","b","commander","t"),E("scouts","r","architect","l"),E("commander","b","scouts","t"),E("architect","b","knights","t"),E("knights","b","sentinel","t",{af:.287,bf:.65}),E("sentinel","t","knights","b",{soft:1,bad:1,af:.2,bf:.088}),E("sentinel","r","stopgate","l"),E("stopgate","b","handover","t"),E("handover","l","memory","b",{soft:1,c:[-10,470,-10,230]}),E("memory","r","commander","l",{soft:1})]}
+},
+loop:{
+ land:{vb:[900,560],pos:{run:[375,24,150,64],evaluate:[690,150,160,64],propose:[640,400,160,64],verify:[100,400,160,64],adopt:[50,150,160,64],discard:[330,492,200,44],g1:[310,176,280,38],g2:[310,222,280,38],g3:[310,268,280,38],g4:[310,314,280,38]},card:[290,130,320,238,"Candidate change"],
+ edges:[E("run","r","evaluate","t"),E("evaluate","b","propose","t"),E("propose","l","verify","r"),E("verify","t","adopt","b"),E("adopt","t","run","l"),E("verify","b","discard","l",{soft:1,bad:1})]},
+ port:{vb:[380,600],pos:{run:[130,10,190,50],evaluate:[130,86,190,50],propose:[130,162,190,50],verify:[130,238,190,50],adopt:[130,314,190,50],discard:[10,241,100,44],g1:[30,408,320,34],g2:[30,450,320,34],g3:[30,492,320,34],g4:[30,534,320,34]},card:[14,368,352,222,"Candidate change"],
+ edges:[E("run","b","evaluate","t"),E("evaluate","b","propose","t"),E("propose","b","verify","t"),E("verify","b","adopt","t"),E("adopt","r","run","r",{k:60}),E("verify","l","discard","r",{soft:1,bad:1})]}
+}};
+
+var S={
+arch:[
+{n:["goal"],e:[],log:"A plain goal comes in."},
+{n:["commander"],e:["goal>commander"],log:"The orchestrator defines done as runnable checks."},
+{n:["memory"],e:["memory>commander"],log:"Recall: prior decisions and top lessons are injected."},
+{n:["commander"],e:[],log:"Sizing the squad. This job is multi-part, so it fans out."},
+{n:["scouts"],e:["commander>scouts"],log:"Scouts map the code, read-only."},
+{n:["architect"],e:["scouts>architect"],log:"The architect writes the plan and a bar that starts out failing."},
+{n:["knights"],e:["architect>knights"],log:"Knights build in separate worktrees."},
+{n:["sentinel"],e:["knights>sentinel"],set:{sentinel:"fail"},tone:"fail",log:"Sentinel runs the real commands cold: FAIL, a defect reproduced."},
+{n:["knights"],e:["sentinel>knights"],clear:["sentinel"],log:"Back to the knights with steps to reproduce. They fix it."},
+{n:["sentinel"],e:["knights>sentinel"],set:{sentinel:"pass"},tone:"pass",log:"Sentinel runs it again from scratch: PASS."},
+{n:["stopgate"],e:["sentinel>stopgate"],set:{stopgate:"pass"},tone:"pass",log:"The stop gate checks the contract before the session may end."},
+{n:["handover"],e:["stopgate>handover"],log:"Handover: working code with the command output that was observed."},
+{n:["memory"],e:["handover>memory"],tone:"adopt",log:"After-action review saved. Repeated lessons get promoted.",cta:["See how the harness improves itself","loop"]}
+],
+loop:[
+{n:["run"],e:[],log:"Cycle 1. Sessions run, and lessons and public signals pile up."},
+{n:["evaluate"],e:["run>evaluate"],log:"The scout compares methods with primary sources and reports one finding with a URL and a licence."},
+{n:["propose"],e:["evaluate>propose"],log:"The editor drafts a small change on a candidate copy."},
+{n:["verify","g1"],e:["propose>verify"],set:{g1:"pass"},tone:"pass",log:"Gate 1, code gate: pass."},
+{n:["verify","g2"],e:[],set:{g2:"pass"},tone:"pass",log:"Gate 2, tests and doctor: pass."},
+{n:["verify","g3"],e:[],set:{g3:"fail",verify:"fail"},tone:"fail",log:"Gate 3, golden tasks: a guarded task got worse. FAIL."},
+{n:["discard"],e:["verify>discard"],tone:"fail",log:"Rejected. Nothing ships, and the outcome is recorded."},
+{n:["run"],e:[],reset:1,log:"Cycle 2. The timer starts a fresh run."},
+{n:["evaluate"],e:["run>evaluate"],log:"A new finding comes in from a primary source."},
+{n:["propose"],e:["evaluate>propose"],log:"The editor drafts a different small change."},
+{n:["verify","g1"],e:["propose>verify"],set:{g1:"pass"},tone:"pass",log:"Gate 1, code gate: pass."},
+{n:["verify","g2"],e:[],set:{g2:"pass"},tone:"pass",log:"Gate 2, tests and doctor: pass."},
+{n:["verify","g3"],e:[],set:{g3:"pass"},tone:"pass",log:"Gate 3, golden tasks: nothing guarded got worse. Pass."},
+{n:["verify","g4"],e:[],set:{g4:"pass",verify:"pass"},tone:"pass",log:"Gate 4, two cold reviewers: both approve."},
+{n:["adopt"],e:["verify>adopt"],set:{adopt:"pass"},tone:"adopt",log:"Adopted. Version bumped, all four apps refreshed, rollback ready."},
+{n:["run"],e:["adopt>run"],clear:["adopt"],tone:"adopt",log:"The next run is three days out.",cta:["Back to the architecture","arch"]}
+]};
+
+var view="arch",idx=-1,playing=false,timer=null,speed=1,pinned=null;
+var state={},active=[],seen={},nodeEls={},edgeEls={},pk=null,rafId=0;
+var svg=$("#svg"),detail=$("#detail"),logEl=$("#log"),playB=$("#play");
+function portrait(){return matchMedia("(max-width:939px)").matches}
+
+function anchor(r,side,f){f=f==null?.5:f;var x=r[0],y=r[1],w=r[2],h=r[3];
+ if(side==="r")return{x:x+w,y:y+h*f,dx:1,dy:0};if(side==="l")return{x:x,y:y+h*f,dx:-1,dy:0};
+ if(side==="t")return{x:x+w*f,y:y,dx:0,dy:-1};return{x:x+w*f,y:y+h,dx:0,dy:1}}
+function pathFor(e,pos){var a=anchor(pos[e.a],e.as,e.af),b=anchor(pos[e.b],e.bs,e.bf),d=Math.hypot(a.x-b.x,a.y-b.y),k=e.k||Math.max(36,d*.4);
+ var c=e.c||[a.x+a.dx*k,a.y+a.dy*k,b.x+b.dx*k,b.y+b.dy*k];
+ return"M"+a.x+" "+a.y+"C"+c[0]+" "+c[1]+" "+c[2]+" "+c[3]+" "+b.x+" "+b.y}
+
+function build(){
+ var lay=L[view][portrait()?"port":"land"],vb=lay.vb;nodeEls={};edgeEls={};
+ svg.innerHTML="";svg.setAttribute("viewBox","0 0 "+vb[0]+" "+vb[1]);svg.setAttribute("preserveAspectRatio","xMidYMid meet");
+ var defs=el("defs",{},svg),m=el("marker",{id:"ah",viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:7,markerHeight:7,orient:"auto-start-reverse"},defs);el("path",{d:"M0 1L9 5L0 9z",class:"ahead"},m);
+ if(lay.card){var c=lay.card;el("rect",{x:c[0],y:c[1],width:c[2],height:c[3],rx:16,class:"card"},svg);var t=el("text",{x:c[0]+20,y:c[1]+26,class:"card-t"},svg);t.textContent=c[4]}
+ lay.edges.forEach(function(e){var p=el("path",{d:pathFor(e,lay.pos),class:"edge"+(e.soft?" soft":"")+(e.bad?" bad":""),"marker-end":"url(#ah)"},svg);edgeEls[e.key]=p});
+ Object.keys(lay.pos).forEach(function(id){var r=lay.pos[id],n=N[id],row=GATES.indexOf(id)>-1,isGate=row||id==="sentinel"||id==="stopgate"||id==="verify";
+  var g=el("g",{class:"node"+(isGate?" gate":"")+(id==="discard"?" discard":""),tabindex:0,role:"button","aria-label":n.t+(n.s?": "+n.s:""),"data-id":id},svg);
+  el("rect",{x:r[0],y:r[1],width:r[2],height:r[3],rx:row?10:14,class:"bg"},g);
+  if(row){var lt=el("text",{x:r[0]+16,y:r[1]+r[3]/2+5,class:"n-l"},g);lt.textContent=n.t;var b=el("text",{x:r[0]+r[2]-16,y:r[1]+r[3]/2+4,"text-anchor":"end",class:"n-b idle","data-b":id},g);b.textContent="WAITING"}
+  else{var cx=r[0]+r[2]/2,tall=id==="knights"&&r[3]>=90,ty=tall?r[1]+30:r[1]+r[3]/2+(n.s?-2:6);
+   var t1=el("text",{x:cx,y:ty,"text-anchor":"middle",class:"n-t"},g);t1.textContent=n.t;
+   if(n.s){var t2=el("text",{x:cx,y:ty+18,"text-anchor":"middle",class:"n-s"},g);t2.textContent=n.s}
+   if(tall){for(var i=0;i<3;i++)el("rect",{x:cx-57+i*40,y:r[1]+r[3]-30,width:34,height:18,rx:5,class:"mini"},g)}
+   if(isGate&&!tall){var sh=el("g",{transform:"translate("+(r[0]+r[2]-16)+","+(r[1]+16)+") scale(.9)"},g);el("path",{d:"M0-6L6-3V2C6 6 0 9 0 9C0 9-6 6-6 2V-3Z",class:"shield"},sh)}}
+  var bb=el("text",{x:r[0]+14,y:r[1]+13,"text-anchor":"start",class:"n-b","data-nb":id},g);
+  g.addEventListener("mouseenter",function(){show(id)});g.addEventListener("focus",function(){show(id)});
+  g.addEventListener("click",function(){pinned=id;show(id)});
+  g.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();pinned=id;show(id)}});
+  nodeEls[id]=g});
+ pk=el("circle",{r:5,class:"packet",cx:0,cy:0},svg);
+ paint()}
+
+function paint(){
+ Object.keys(nodeEls).forEach(function(id){var g=nodeEls[id],s=state[id];
+  g.classList.toggle("active",active.indexOf(id)>-1);g.classList.toggle("seen",!!seen[id]);g.classList.toggle("pass",s==="pass");g.classList.toggle("fail",s==="fail");g.classList.toggle("sel",pinned===id);
+  var b=g.querySelector("[data-b]");if(b){b.textContent=s==="pass"?"PASS":s==="fail"?"FAIL":"WAITING";b.setAttribute("class","n-b "+(s||"idle"))}
+  var nb=g.querySelector("[data-nb]");if(nb){var row=GATES.indexOf(id)>-1;nb.textContent=row?"":(s==="pass"?"PASS":s==="fail"?"FAIL":"");nb.setAttribute("class","n-b "+(s||""))}})}
+
+function show(id){var n=N[id];if(!n)return;
+ detail.innerHTML='<span class="tag"></span><h3></h3><p></p><a class="src" target="_blank" rel="noopener"></a>';
+ detail.querySelector(".tag").textContent=n.tag;detail.querySelector("h3").textContent=n.t;detail.querySelector("p").textContent=n.d;
+ var a=detail.querySelector("a");a.href=REPO+n.f;a.textContent=n.f+" ↗"}
+
+function log(text,tone,cta){var p=document.createElement("p");if(tone)p.className=tone;p.textContent=text;
+ if(cta){var b=document.createElement("button");b.textContent=cta[0]+" →";b.onclick=function(){setView(cta[1])};p.appendChild(document.createElement("br"));p.appendChild(b)}
+ logEl.appendChild(p);logEl.scrollTop=logEl.scrollHeight}
+
+function pulse(key,dur,bad){var p=edgeEls[key];if(!p)return;p.classList.add("on");setTimeout(function(){p.classList.remove("on")},dur+500);
+ if(reduce)return;var len=p.getTotalLength(),t0=performance.now();cancelAnimationFrame(rafId);pk.style.opacity=1;
+ (function f(t){var u=Math.min(1,(t-t0)/dur),q=1-Math.pow(1-u,2),pt=p.getPointAtLength(len*q);pk.setAttribute("cx",pt.x);pk.setAttribute("cy",pt.y);
+  if(u<1)rafId=requestAnimationFrame(f);else pk.style.opacity=0})(t0)}
+
+function apply(st){
+ if(st.reset){state={};seen={};}
+ (st.clear||[]).forEach(function(i){delete state[i]});
+ if(st.set)for(var k in st.set)state[k]=st.set[k];
+ active=st.n.slice();st.n.forEach(function(i){seen[i]=1});
+ pinned=null;show(st.n[st.n.length-1]);
+ log(st.log,st.tone,st.cta);paint();
+ var dur=Math.min(1000,1100/speed);(st.e||[]).forEach(function(k){pulse(k,dur)})}
+
+function next(){var s=S[view];if(idx+1>=s.length){stop(true);return false}idx++;apply(s[idx]);if(idx>=s.length-1){stop(true);return false}return true}
+function tick(){if(!playing)return;if(next())timer=setTimeout(tick,1700/speed)}
+function setPlayLabel(){playB.textContent=playing?"Pause":(idx>=S[view].length-1?"Replay":(idx>=0?"Resume":(view==="arch"?"Run a goal":"Run the loop")));playB.classList.toggle("cta",!playing&&idx<0)}
+function stop(done){playing=false;clearTimeout(timer);setPlayLabel()}
+function reset(){stop();idx=-1;state={};active=[];seen={};pinned=null;logEl.innerHTML="";log(view==="arch"?"Press Run a goal, or hover any block to see what it does.":"Press Run the loop, or hover a stage or gate. The first cycle is rejected on purpose, to show a gate working.");show(view==="arch"?"commander":"verify");paint();setPlayLabel()}
+playB.onclick=function(){if(playing){stop();return}if(idx>=S[view].length-1)reset();playing=true;setPlayLabel();if(idx<0){next();}timer=setTimeout(tick,1700/speed)};
+$("#step").onclick=function(){stop();if(idx>=S[view].length-1)reset();next();setPlayLabel()};
+$("#reset").onclick=reset;
+document.querySelectorAll(".spd button").forEach(function(b){b.onclick=function(){speed=+b.dataset.s;document.querySelectorAll(".spd button").forEach(function(x){x.setAttribute("aria-pressed",x===b)})}});
+function setView(v){view=v;$("#tab-arch").setAttribute("aria-selected",v==="arch");$("#tab-loop").setAttribute("aria-selected",v==="loop");build();reset()}
+$("#tab-arch").onclick=function(){setView("arch")};$("#tab-loop").onclick=function(){setView("loop")};
+var wasP=portrait();addEventListener("resize",function(){if(portrait()!==wasP){wasP=portrait();build()}});
+if(reduce){speed=.6;document.querySelectorAll(".spd button").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.s==="0.6")})}
+var q=location.hash.slice(1);if(q==="loop")view="loop";
+$("#tab-arch").setAttribute("aria-selected",view==="arch");$("#tab-loop").setAttribute("aria-selected",view==="loop");
+build();reset();
+})();
+</script>
+</body>
+</html>
