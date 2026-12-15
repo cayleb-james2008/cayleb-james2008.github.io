@@ -38,13 +38,22 @@ const idx = read("index.html");
 const sentences = (c.identity.role.match(/[.!?](\s|$)/g) || []).length;
 if (sentences < 1 || sentences > 2) fail.push("identity.role must be one or two sentences (found " + sentences + ").");
 if ((idx.match(/<p[ >]/g) || []).length !== 1 + c.demos.length) fail.push("index.html: only the tagline and one short label per demo are allowed as text (no paragraphs).");
-if (/<(ul|ol)\b/.test(idx.replace(/<footer>[\s\S]*<\/footer>/, ""))) fail.push("index.html: no lists outside the contact footer.");
+if (/<(ul|ol)\b/.test(idx.replace(/<footer[^>]*>[\s\S]*<\/footer>/, ""))) fail.push("index.html: no lists outside the contact footer.");
 for (const d of c.demos) {
   if (d.label.length > 40) fail.push("demos: the label for " + d.name + " must be 40 characters or fewer.");
   if (!/^https:\/\/cayleb-james2008\.github\.io\//.test(d.demo)) fail.push("demos: " + d.name + " must point at a public demo on this domain.");
 }
 if (JSON.stringify(c.demos.map((d) => d.name)) !== JSON.stringify(["Ergon"])) fail.push("demos must be exactly Ergon (a project needs a current public demo and Cayleb's approval to be added).");
 if (JSON.stringify(c.pdfProjects.map((p) => p.name)) !== JSON.stringify(["Ergon", "Fleet"])) fail.push("pdfProjects must be exactly Ergon and Fleet (names and links only).");
+
+// 3b. Fast and self-contained: the page plus its three font files stays under 100 KB (the demo iframe is excluded), and no third-party hosts load.
+const fontFiles = [...idx.matchAll(/\/fonts\/[\w.-]+\.woff2/g)].map((m) => m[0]);
+const weight = Buffer.byteLength(idx) + [...new Set(fontFiles)].reduce((n, f) => n + (exists(f.slice(1)) ? fs.statSync(path.join(root, f.slice(1))).size : 1e9), 0);
+if (weight > 100 * 1024) fail.push("index.html plus fonts weigh " + weight + " bytes; the budget is 102400.");
+if (!fontFiles.length) fail.push("index.html: self-hosted fonts are missing.");
+for (const u of idx.match(/(?:src|href)="https?:\/\/[^"]+"/g) || []) {
+  if (!/^(?:src|href)="https:\/\/(?:cayleb-james\d*\.github\.io|github\.com\/cayleb-james\d*)[/"]/.test(u)) fail.push("index.html: unexpected external resource " + u);
+}
 
 // 4. No version pins or counts in public prose; releases are linked, not quoted.
 for (const f of ["README.md", "index.html", "resume.html", "src/content.mjs"]) {

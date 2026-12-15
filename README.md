@@ -2,7 +2,7 @@
 
 Portfolio and résumé page for Cayleb Alvarez-James: https://cayleb-james2008.github.io/
 
-`index.html` and `resume.html` are plain static pages generated from `src/content.mjs`. There is nothing to install.
+`index.html` and `resume.html` are plain static pages generated from `src/content.mjs`. There is nothing to install. Type is self-hosted in `fonts/` (Instrument Serif and Geist, SIL OFL), and the page plus fonts stays under 100 KB. To add a project, add an entry to `demos` in `src/content.mjs` (the copy guard requires Cayleb's approval for that).
 
 ```sh
 node scripts/build.mjs         # regenerate index.html and resume.html
