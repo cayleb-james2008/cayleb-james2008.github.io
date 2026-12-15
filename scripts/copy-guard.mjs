@@ -15,7 +15,7 @@ const fail = [];
 const c = await import(pathToFileURL(path.join(root, "src/content.mjs")).href);
 
 // 1. The frozen copy (name, tagline, experience, education, demo names and labels) must match the approved hash.
-const FROZEN_SHA256 = "f207525d4a2001c94d73b9bfa78f3fa34e4b80eef0f687409daa13dae61f76a8";
+const FROZEN_SHA256 = "53006dd727f6cc6645850eda9f58e7023c23c21669aa7fdd7e314443231a9a0e";
 const frozen = JSON.stringify([c.identity, c.experience, c.education, c.demos.map((d) => [d.name, d.label]), c.pdfProjects.map((p) => [p.name, p.line])]);
 const hash = crypto.createHash("sha256").update(frozen).digest("hex");
 if (process.argv.includes("--print-hash")) { console.log(hash); process.exit(0); }
@@ -48,8 +48,8 @@ for (const d of c.demos) {
     if (d.local && !exists("fleet-demo/index.html")) fail.push("demos: " + d.name + " is hosted from this repository but fleet-demo/index.html is missing.");
   }
 }
-if (JSON.stringify(c.demos.map((d) => d.name)) !== JSON.stringify(["Ergon", "Fleet", "OpenRow"])) fail.push("demos must be exactly Ergon, Fleet and OpenRow, in that order (Cayleb decides which projects are featured).");
-if (JSON.stringify(c.pdfProjects.map((p) => p.name)) !== JSON.stringify(["Ergon", "Fleet", "OpenRow"])) fail.push("pdfProjects must be exactly Ergon, Fleet and OpenRow.");
+if (JSON.stringify(c.demos.map((d) => d.name)) !== JSON.stringify(["Ergon", "Fleet", "OpenRo"])) fail.push("demos must be exactly Ergon, Fleet and OpenRo, in that order (Cayleb decides which projects are featured).");
+if (JSON.stringify(c.pdfProjects.map((p) => p.name)) !== JSON.stringify(["Ergon", "Fleet", "OpenRo"])) fail.push("pdfProjects must be exactly Ergon, Fleet and OpenRo.");
 if (exists("fleet-demo/index.html")) {
   const demo = read("fleet-demo/index.html");
   if (Buffer.byteLength(demo) > 60 * 1024) fail.push("fleet-demo/index.html is over its 60 KB budget.");

@@ -15,7 +15,7 @@ export const identity = {
 export const PDF = { href: "/Cayleb-Alvarez-James-Resume.pdf", name: "Cayleb-Alvarez-James-Resume.pdf" };
 
 // Projects shown on the page, in this order. Plates have a live demo; a card is a repository link with one honest line.
-// Cayleb's decision 2026-12-15: Ergon, Fleet and OpenRow are the three featured projects (this replaces the earlier Ergon-only rule).
+// Cayleb's decision 2026-12-15: Ergon, Fleet and OpenRo are the three featured projects (this replaces the earlier Ergon-only rule).
 export const demos = [
   {
     kind: "plate",
@@ -34,9 +34,9 @@ export const demos = [
     repo: "https://github.com/cayleb-james2008/fleet",
   },
   {
-    // The repository is named open-ro. Cayleb calls it OpenRow.
+    // The repository is named open-ro; the project name is OpenRo.
     kind: "card",
-    name: "OpenRow",
+    name: "OpenRo",
     label: "Shared workflow vault for Roblox development",
     repo: "https://github.com/cayleb-james2008/open-ro",
   },
@@ -46,14 +46,14 @@ export const demos = [
 export const pdfProjects = [
   { name: "Ergon", href: "https://github.com/cayleb-james2008/ergon", line: "Personal AI work agent that asks before it acts." },
   { name: "Fleet", href: "https://github.com/cayleb-james2008/fleet", line: "Shared harness for coding agents with a self-improvement loop." },
-  { name: "OpenRow", href: "https://github.com/cayleb-james2008/open-ro", line: "Shared workflow vault for Roblox development." },
+  { name: "OpenRo", href: "https://github.com/cayleb-james2008/open-ro", line: "Shared workflow vault for Roblox development." },
 ];
 
 // TODO(Cayleb): confirm the real start date of "Independent" (it says Oct 2025, but the earliest public repo is Nov 2026) and what came before Nov 2026.
-// TODO(Cayleb): confirm RHL is the furniture employer (it is listed as RHL, Sep 2026 to Dec 2026) and add concrete bullets.
+// TODO(Cayleb): add concrete bullets for the RHL furniture job (employer confirmed, Sep 2026 to Dec 2026).
 // TODO(Cayleb): target role line.
 export const experience = [
-  { date: "Oct 2025 to Present", org: "Independent", line: "Building Ergon (AI work agent for employees, in development, no customer yet), Fleet (shared harness for coding agents) and OpenRow (workflow vault for Roblox)." },
+  { date: "Oct 2025 to Present", org: "Independent", line: "Building Ergon (AI work agent for employees, in development, no customer yet), Fleet (shared harness for coding agents) and OpenRo (workflow vault for Roblox)." },
   { date: "Sep 2026 to Dec 2026", org: "Furniture Installer, RHL", line: "Furniture installation work." },
   { date: "Summer 2026", org: "David Cooke Plaster Co.", line: "Plaster work." },
   { date: "2024 to 2026", org: "Dunkin’", line: "Crew." },

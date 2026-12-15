@@ -58,13 +58,13 @@ try {
   fs.writeFileSync(card,
     '<!doctype html><meta charset="utf-8"><style>' +
     ff("IS", "instrument-serif-latin-400-normal.woff2", "font-style:normal") + ff("IS", "instrument-serif-latin-400-italic.woff2", "font-style:italic") + ff("Geist", "geist-latin-wght-normal.woff2", "font-weight:100 900") +
-    "html,body{margin:0;width:1200px;height:630px;overflow:hidden}body{box-sizing:border-box;padding:76px 84px;position:relative;color:#efe9dd;font-family:Geist,sans-serif;" +
-    "background:radial-gradient(760px 520px at 86% -8%,rgba(205,172,114,.28),transparent 62%),radial-gradient(640px 460px at 2% 100%,rgba(110,104,170,.16),transparent 62%),#08080a}" +
-    ".g{position:absolute;inset:0 84px;background:repeating-linear-gradient(90deg,rgba(239,233,221,.09) 0 1px,transparent 1px 172px);-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}" +
-    "h1{position:absolute;left:84px;bottom:196px;margin:0;font:400 144px/.9 IS,serif;letter-spacing:-.035em}h1 em{color:#cdac72;letter-spacing:-.04em}h1 span{display:block}" +
-    "p{position:absolute;left:84px;bottom:68px;margin:0;max-width:34ch;color:rgba(239,233,221,.62);font-size:27px;line-height:1.3;letter-spacing:-.02em}" +
+    "html,body{margin:0;width:1200px;height:630px;overflow:hidden}body{box-sizing:border-box;padding:76px 84px;position:relative;color:#f3e5d4;font-family:Geist,sans-serif;" +
+    "background:radial-gradient(760px 520px at 86% -8%,rgba(184,116,72,.5),transparent 62%),radial-gradient(640px 460px at 2% 100%,rgba(140,88,58,.4),transparent 62%),#1c130f}" +
+    ".g{position:absolute;inset:0 84px;background:repeating-linear-gradient(90deg,rgba(214,182,150,.12) 0 1px,transparent 1px 172px);-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}" +
+    "h1{position:absolute;left:84px;bottom:196px;margin:0;font:400 144px/.9 IS,serif;letter-spacing:-.035em}h1 em{color:#bcaae9;letter-spacing:-.04em}h1 span{display:block}" +
+    "p{position:absolute;left:84px;bottom:68px;margin:0;max-width:34ch;color:rgba(243,229,212,.62);font-size:27px;line-height:1.3;letter-spacing:-.02em}" +
     ".m{position:absolute;left:84px;top:76px}</style><div class='g'></div>" +
-    "<svg class='m' width='44' height='44' viewBox='0 0 28 28' fill='none'><g stroke='#cdac72'><circle cx='14' cy='14' r='11.5'/><circle cx='14' cy='14' r='4.2'/></g><circle cx='22.2' cy='7.2' r='1.7' fill='#cdac72'/></svg>" +
+    "<svg class='m' width='44' height='44' viewBox='0 0 28 28' fill='none'><g stroke='#bcaae9'><circle cx='14' cy='14' r='11.5'/><circle cx='14' cy='14' r='4.2'/></g><circle cx='22.2' cy='7.2' r='1.7' fill='#bcaae9'/></svg>" +
     "<h1><span>" + esc(first) + "</span><em>" + esc(rest.join(" ")) + "</em></h1><p>" + esc(identity.role) + "</p>");
   await send("Emulation.setDeviceMetricsOverride", { width: 1200, height: 630, deviceScaleFactor: 1, mobile: false });
   await open(pathToFileURL(card).href);
